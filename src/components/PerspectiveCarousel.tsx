@@ -118,8 +118,8 @@ export function PerspectiveCarousel<T>({
             <ChevronRight className="w-6 h-6" />
           </button>
 
-          {/* 3D Perspective Card Deck Stack (Full Screen Spanning Container) */}
-          <div className="relative w-full max-w-6xl h-[440px] flex items-center justify-center px-2 sm:px-6">
+          {/* 3D Oval Elliptical Orbital Card Deck Stack */}
+          <div className="relative w-full max-w-7xl h-[460px] flex items-center justify-center px-2 sm:px-6">
             {items.map((item, index) => {
               const offset = (index - activeIndex + totalItems) % totalItems;
               let normalizedOffset = offset;
@@ -129,13 +129,20 @@ export function PerspectiveCarousel<T>({
 
               const isActive = normalizedOffset === 0;
 
-              // Calculate wide-spanning 3D transformation values
-              const rotateY = normalizedOffset * -22; // 3D Y-axis tilt
-              const translateX = normalizedOffset * 78; // Horizontal spacing offset %
-              const translateZ = Math.abs(normalizedOffset) * -150; // Depth offset px
-              const scale = isActive ? 1 : Math.max(0.82, 1 - Math.abs(normalizedOffset) * 0.12);
-              const opacity = isActive ? 1 : Math.max(0.4, 1 - Math.abs(normalizedOffset) * 0.3);
-              const zIndex = 30 - Math.abs(normalizedOffset);
+              // 3D Oval Elliptical Orbital Ring Trigonometry
+              const orbitAngle = (normalizedOffset / totalItems) * (2 * Math.PI); // Angle around 360° oval orbit
+              const radiusX = 620; // Ellipse semi-major horizontal axis
+              const radiusZ = 220; // Ellipse semi-minor depth axis
+
+              const xPx = Math.sin(orbitAngle) * radiusX;
+              const zPx = (Math.cos(orbitAngle) - 1) * radiusZ - Math.abs(normalizedOffset) * 20;
+              const yPx = Math.sin(orbitAngle) * 30; // Inclined 3D orbital plane tilt
+
+              const rotateY = -orbitAngle * (180 / Math.PI); // Facing tangent to orbital curve
+              const rotateX = Math.cos(orbitAngle) * 6; // Subtle orbital pitch
+              const scale = isActive ? 1.02 : Math.max(0.68, 0.88 + Math.cos(orbitAngle) * 0.14);
+              const opacity = isActive ? 1 : Math.max(0.3, 0.75 + Math.cos(orbitAngle) * 0.25);
+              const zIndex = Math.round(30 + Math.cos(orbitAngle) * 20);
 
               return (
                 <motion.div
@@ -146,25 +153,27 @@ export function PerspectiveCarousel<T>({
                     transformStyle: "preserve-3d",
                   }}
                   animate={{
+                    x: xPx,
+                    y: yPx,
+                    z: zPx,
                     rotateY,
-                    x: `${translateX}%`,
-                    z: translateZ,
+                    rotateX,
                     scale,
                     opacity,
                   }}
                   transition={{
                     type: "spring",
-                    stiffness: 220,
-                    damping: 24,
-                    mass: 0.9,
+                    stiffness: 180,
+                    damping: 22,
+                    mass: 0.85,
                   }}
                   onClick={() => setActiveIndex(index)}
                 >
                   <div
                     className={`w-full transition-all duration-400 ${
                       isActive
-                        ? "ring-2 ring-cyan-400/70 shadow-[0_0_45px_rgba(0,255,255,0.3)] scale-[1.02]"
-                        : "filter blur-[0.8px] hover:blur-0 opacity-80"
+                        ? "ring-2 ring-cyan-400/80 shadow-[0_0_50px_rgba(0,255,255,0.35)] scale-[1.02]"
+                        : "filter blur-[0.8px] hover:blur-0 opacity-75"
                     }`}
                   >
                     {renderItem(item, isActive, index)}
