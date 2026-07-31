@@ -1,6 +1,18 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Section from "./Main";
-import { Mail, Phone, MapPin, Send, Sparkles, Globe, MessageSquare } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Sparkles,
+  Copy,
+  Check,
+  CheckCircle2,
+  X,
+  MessageSquare,
+} from "lucide-react";
 
 const LinkedinIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -15,6 +27,36 @@ const GithubIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
 );
 
 const ContactSection = () => {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("hariharanp@myyahoo.com");
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2500);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+    setIsSubmitting(true);
+
+    // Open user's email client directly with pre-filled content
+    const mailtoSubject = encodeURIComponent(`Portfolio Contact Inquiry from ${formData.name}`);
+    const mailtoBody = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+
+    setTimeout(() => {
+      window.location.href = `mailto:hariharanp@myyahoo.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+      setIsSubmitting(false);
+      setFormSubmitted(true);
+      setFormData({ name: "", email: "", message: "" });
+    }, 600);
+  };
+
   const contactDetails = [
     {
       icon: Mail,
@@ -59,28 +101,50 @@ const ContactSection = () => {
       decoration="right"
       disableScene
     >
-      <div className="max-w-4xl mx-auto space-y-10 text-left">
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* Contact Details Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="glossy-card rounded-3xl p-6 sm:p-8 border border-cyan-500/20 shadow-2xl flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center space-x-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
-                  <Mail className="w-5 h-5" />
+      <div className="max-w-5xl mx-auto space-y-10 text-left">
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Left Column: Direct Info Cards */}
+          <div className="space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="glossy-card rounded-3xl p-6 sm:p-8 border border-cyan-500/20 shadow-2xl space-y-6"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white">Direct Channels</h3>
                 </div>
-                <h3 className="text-xl font-bold text-white">Direct Channels</h3>
+
+                <button
+                  onClick={handleCopyEmail}
+                  className="px-3 py-1.5 rounded-xl glossy-pill border border-cyan-500/30 text-xs font-mono text-cyan-300 hover:text-white flex items-center space-x-1.5 transition-all"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-green-400" />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
               </div>
 
               <div className="space-y-4">
                 {contactDetails.map((item, idx) => {
                   const IconComp = item.icon;
                   return (
-                    <div key={idx} className="p-3.5 rounded-2xl glossy-pill border border-cyan-500/15 flex items-center space-x-3">
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-2xl glossy-pill border border-cyan-500/15 flex items-center space-x-3"
+                    >
                       <div className="w-9 h-9 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-300">
                         <IconComp className="w-4 h-4" />
                       </div>
@@ -96,26 +160,26 @@ const ContactSection = () => {
                             {item.value}
                           </a>
                         ) : (
-                          <span className="text-sm font-medium text-white">{item.value}</span>
+                          <span className="text-sm font-medium text-white">
+                            {item.value}
+                          </span>
                         )}
                       </div>
                     </div>
                   );
                 })}
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
 
-          {/* Social Profiles Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="glossy-card rounded-3xl p-6 sm:p-8 border border-cyan-500/20 shadow-2xl flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center space-x-3 mb-6">
+            {/* Social Links Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="glossy-card rounded-3xl p-6 sm:p-8 border border-cyan-500/20 shadow-2xl space-y-6"
+            >
+              <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
                   <LinkedinIcon className="w-5 h-5" />
                 </div>
@@ -126,7 +190,10 @@ const ContactSection = () => {
                 {socialLinks.map((item, idx) => {
                   const IconComp = item.icon;
                   return (
-                    <div key={idx} className="p-3.5 rounded-2xl glossy-pill border border-cyan-500/15 flex items-center space-x-3">
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-2xl glossy-pill border border-cyan-500/15 flex items-center space-x-3"
+                    >
                       <div className="w-9 h-9 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-300">
                         <IconComp className="w-4 h-4" />
                       </div>
@@ -147,50 +214,142 @@ const ContactSection = () => {
                   );
                 })}
               </div>
-            </div>
 
-            <div className="mt-6 pt-4 border-t border-cyan-500/20 text-xs font-mono text-cyan-400 flex items-center justify-between">
-              <span className="flex items-center space-x-1">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Open for worldwide remote roles</span>
-              </span>
+              <div className="pt-2 text-xs font-mono text-cyan-400 flex items-center space-x-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
+                <span>Open for worldwide remote roles & projects</span>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Column: Interactive Cyberpunk Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15 }}
+            className="glossy-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                  <MessageSquare className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Send A Message</h3>
+                  <span className="text-xs text-cyan-400/70 font-mono">
+                    Direct Inquiry Form
+                  </span>
+                </div>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="text-xs font-mono text-cyan-300 block mb-1">
+                    YOUR NAME
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="John Doe"
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    className="w-full px-4 py-3 rounded-xl glossy-input text-sm text-white placeholder-gray-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-mono text-cyan-300 block mb-1">
+                    EMAIL ADDRESS
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="john@example.com"
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    className="w-full px-4 py-3 rounded-xl glossy-input text-sm text-white placeholder-gray-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-mono text-cyan-300 block mb-1">
+                    MESSAGE CONTENT
+                  </label>
+                  <textarea
+                    required
+                    rows={4}
+                    placeholder="Tell me about your project or opportunity..."
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
+                    className="w-full px-4 py-3 rounded-xl glossy-input text-sm text-white placeholder-gray-500 resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full glossy-button py-3.5 rounded-2xl font-bold text-white flex items-center justify-center space-x-2 text-sm shadow-xl"
+                >
+                  {isSubmitting ? (
+                    <span>Sending Transmission...</span>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Transmit Message</span>
+                    </>
+                  )}
+                </button>
+              </form>
             </div>
           </motion.div>
         </div>
-
-        {/* CTA Buttons Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="glossy-card rounded-3xl p-8 border border-cyan-500/30 text-center flex flex-col sm:flex-row items-center justify-between gap-6"
-        >
-          <div className="text-left">
-            <h4 className="text-xl font-extrabold text-white mb-1">Ready to build something amazing?</h4>
-            <p className="text-sm text-gray-300 font-light">Send an email or connect on LinkedIn to get started.</p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="mailto:hariharanp@myyahoo.com"
-              className="glossy-button px-6 py-3.5 rounded-2xl text-sm font-bold text-white flex items-center space-x-2 shadow-lg"
-            >
-              <Send className="w-4 h-4" />
-              <span>Send Email</span>
-            </a>
-            <a
-              href="https://linkedin.com/in/hariharanprogrammer"
-              target="_blank"
-              rel="noreferrer"
-              className="glossy-button-secondary px-6 py-3.5 rounded-2xl text-sm font-semibold text-cyan-300 hover:text-white flex items-center space-x-2"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-              <span>LinkedIn</span>
-            </a>
-          </div>
-        </motion.div>
       </div>
+
+      {/* Glossy Form Confirmation Modal */}
+      <AnimatePresence>
+        {formSubmitted && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+            onClick={() => setFormSubmitted(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="glossy-card rounded-3xl max-w-md w-full p-8 border border-cyan-400/50 shadow-2xl text-center space-y-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="w-16 h-16 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 mx-auto shadow-lg">
+                <CheckCircle2 className="w-8 h-8 text-cyan-300" />
+              </div>
+
+              <h3 className="text-2xl font-extrabold text-white">
+                Message Transmitted!
+              </h3>
+              <p className="text-gray-300 text-sm leading-relaxed font-light">
+                Thank you for reaching out! I will review your message and get back to you shortly.
+              </p>
+
+              <button
+                onClick={() => setFormSubmitted(false)}
+                className="glossy-button w-full py-3 rounded-xl text-sm font-bold text-white shadow-lg"
+              >
+                Close Window
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Section>
   );
 };

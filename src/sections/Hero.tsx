@@ -95,10 +95,35 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
           initial={{ opacity: 0, y: 15 }}
           animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
           transition={{ duration: 0.6 }}
-          className="text-gray-300 max-w-xl mx-auto text-base sm:text-lg mb-10 leading-relaxed font-light"
+          className="text-gray-300 max-w-xl mx-auto text-base sm:text-lg mb-8 leading-relaxed font-light"
         >
           Crafting high-performance web applications, scalable backend systems, and interactive 3D digital experiences with modern web technologies.
         </motion.p>
+
+        {/* Hero Metric Stat Bar */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={showActions ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl glossy-card border border-cyan-500/25 mb-8 shadow-inner"
+        >
+          <div className="p-2 text-center">
+            <span className="text-2xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">3+</span>
+            <span className="text-[11px] font-mono text-cyan-300/80 uppercase">Years Exp</span>
+          </div>
+          <div className="p-2 text-center border-l border-cyan-500/20">
+            <span className="text-2xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">20+</span>
+            <span className="text-[11px] font-mono text-cyan-300/80 uppercase">Projects</span>
+          </div>
+          <div className="p-2 text-center sm:border-l border-cyan-500/20">
+            <span className="text-2xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">15+</span>
+            <span className="text-[11px] font-mono text-cyan-300/80 uppercase">Tech Stack</span>
+          </div>
+          <div className="p-2 text-center border-l border-cyan-500/20">
+            <span className="text-2xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">100%</span>
+            <span className="text-[11px] font-mono text-cyan-300/80 uppercase">Commitment</span>
+          </div>
+        </motion.div>
 
         {/* Glossy Action Buttons */}
         <motion.div
