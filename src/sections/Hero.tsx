@@ -2,9 +2,8 @@ import { motion, MotionValue } from "framer-motion";
 import { HeroScene } from "../motions/Hero";
 import TypingEffect from "../components/TypingEffect";
 import SkillIcons from "../components/SkillIcons";
-import Navigation from "../components/Navigation";
 import { useState, useEffect } from "react";
-import { Rocket, Mail, ChevronDown, Sparkles } from "lucide-react";
+import { Rocket, Mail, ChevronDown, Sparkles, Terminal, Code2, Cpu, FileText, ArrowRight } from "lucide-react";
 
 interface HeroSectionProps {
   opacity: MotionValue<number>;
@@ -19,148 +18,217 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowName(true);
-    }, 300);
+    }, 200);
     return () => clearTimeout(timer);
   }, []);
+
+  const featuredBadges = ["React", "Next.js", "TypeScript", "Node.js", "Python", "Docker"];
 
   return (
     <motion.section
       id="hero"
-      className="min-h-screen flex items-center justify-center relative z-10 px-4 pt-28 pb-16 overflow-hidden"
+      className="min-h-screen flex items-center justify-center relative z-10 px-4 sm:px-8 pt-28 pb-16 overflow-hidden"
       style={{
         opacity,
         backgroundColor: "transparent",
       }}
     >
-      {/* Background Orbs */}
-      <div className="glow-orb-cyan w-[600px] h-[600px] -top-30 -left-30 opacity-40" />
-      <div className="glow-orb-purple w-[500px] h-[500px] -bottom-20 -right-20 opacity-30" />
+      {/* Dynamic Background Glowing Orbs */}
+      <div className="glow-orb-cyan w-[650px] h-[650px] -top-40 -left-40 opacity-35 blur-3xl pointer-events-none" />
+      <div className="glow-orb-purple w-[550px] h-[550px] -bottom-30 -right-30 opacity-30 blur-3xl pointer-events-none" />
 
-      {/* 3D Scene */}
-      <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
-        <HeroScene />
-      </div>
-
-      {/* Floating Skill Icons */}
+      {/* Background Floating Skill Icons */}
       <SkillIcons />
 
-      {/* Glossy Hero Card Container */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 30 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="glossy-card rounded-3xl p-8 sm:p-12 md:p-16 max-w-3xl w-full text-center relative z-30 shadow-2xl border border-cyan-500/30"
-      >
-        {/* Availability Badge */}
-        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glossy-pill text-xs font-mono text-cyan-300 mb-6 shadow-lg shadow-cyan-500/10">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 absolute" />
-          <span className="tracking-wider uppercase font-semibold">
-            Available for New Projects & Roles
-          </span>
-        </div>
+      {/* Main Asynchronous 2-Column Hero Container */}
+      <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
+        
+        {/* Left Column: Headline, Bio & Primary CTAs */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="lg:col-span-7 text-left space-y-6"
+        >
+          {/* Live Status Badge */}
+          <div className="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full glossy-pill text-xs font-mono text-cyan-300 border border-cyan-500/30 shadow-xl shadow-cyan-500/10">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+            </span>
+            <span className="tracking-wider uppercase font-semibold text-emerald-300">
+              Open for Full-Stack & Software Roles
+            </span>
+          </div>
 
-        {/* Name Typing Animation */}
-        <div className="mb-4 min-h-[4rem] flex items-center justify-center">
-          {showName && (
-            <div className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
-              <span className="text-gradient-cyan drop-shadow-[0_10px_25px_rgba(0,191,255,0.4)]">
+          {/* Headline Name */}
+          <div className="min-h-[4rem] flex items-center">
+            {showName && (
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none">
+                <span className="text-white">Hello, I'm </span>
+                <br className="hidden sm:block" />
+                <span className="text-gradient-cyan drop-shadow-[0_10px_30px_rgba(0,191,255,0.45)]">
+                  <TypingEffect
+                    text="Hariharan P"
+                    speed={90}
+                    delay={0}
+                    onComplete={() => setShowTitle(true)}
+                  />
+                </span>
+              </h1>
+            )}
+          </div>
+
+          {/* Subtitle Role Tag */}
+          <div className="min-h-[2.5rem] flex items-center">
+            {showTitle && (
+              <div className="text-lg sm:text-2xl font-semibold text-cyan-200 tracking-wide font-mono flex items-center space-x-2">
+                <Terminal className="w-5 h-5 text-cyan-400 inline" />
                 <TypingEffect
-                  text="Hariharan P"
-                  speed={100}
+                  text="Full Stack Developer & Software Engineer"
+                  speed={50}
                   delay={0}
-                  onComplete={() => setShowTitle(true)}
+                  onComplete={() => setShowActions(true)}
                 />
-              </span>
+              </div>
+            )}
+          </div>
+
+          {/* Hero Bio Description */}
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+            transition={{ duration: 0.6 }}
+            className="text-gray-300 max-w-xl text-base sm:text-lg leading-relaxed font-light"
+          >
+            Engineering scalable web applications, modern cloud backends, and interactive digital products with precision, clean architecture, and modern UX standards.
+          </motion.p>
+
+          {/* Metric Stats Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="grid grid-cols-4 gap-2 sm:gap-4 p-4 rounded-2xl glossy-card border border-cyan-500/25 max-w-xl shadow-2xl"
+          >
+            <div className="text-center">
+              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">3+</span>
+              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/80 uppercase">Years Exp</span>
             </div>
-          )}
-        </div>
+            <div className="text-center border-l border-cyan-500/20">
+              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">20+</span>
+              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/80 uppercase">Projects</span>
+            </div>
+            <div className="text-center border-l border-cyan-500/20">
+              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">15+</span>
+              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/80 uppercase">Tech Stack</span>
+            </div>
+            <div className="text-center border-l border-cyan-500/20">
+              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">100%</span>
+              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/80 uppercase">Quality</span>
+            </div>
+          </motion.div>
 
-        {/* Title Subtext */}
-        <div className="mb-8 min-h-[2.5rem] flex items-center justify-center">
-          {showTitle && (
-            <p className="text-xl sm:text-2xl font-medium text-cyan-200 tracking-wide font-mono">
-              <TypingEffect
-                text="Full Stack Developer & Software Engineer"
-                speed={60}
-                delay={0}
-                onComplete={() => setShowActions(true)}
-              />
-            </p>
-          )}
-        </div>
-
-        {/* Hero Bio Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-          transition={{ duration: 0.6 }}
-          className="text-gray-300 max-w-xl mx-auto text-base sm:text-lg mb-8 leading-relaxed font-light"
-        >
-          Crafting high-performance web applications, scalable backend systems, and interactive 3D digital experiences with modern web technologies.
-        </motion.p>
-
-        {/* Hero Metric Stat Bar */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={showActions ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl glossy-card border border-cyan-500/25 mb-8 shadow-inner"
-        >
-          <div className="p-2 text-center">
-            <span className="text-2xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">3+</span>
-            <span className="text-[11px] font-mono text-cyan-300/80 uppercase">Years Exp</span>
-          </div>
-          <div className="p-2 text-center border-l border-cyan-500/20">
-            <span className="text-2xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">20+</span>
-            <span className="text-[11px] font-mono text-cyan-300/80 uppercase">Projects</span>
-          </div>
-          <div className="p-2 text-center sm:border-l border-cyan-500/20">
-            <span className="text-2xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">15+</span>
-            <span className="text-[11px] font-mono text-cyan-300/80 uppercase">Tech Stack</span>
-          </div>
-          <div className="p-2 text-center border-l border-cyan-500/20">
-            <span className="text-2xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">100%</span>
-            <span className="text-[11px] font-mono text-cyan-300/80 uppercase">Commitment</span>
-          </div>
-        </motion.div>
-
-        {/* Glossy Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4"
-        >
-          <button
-            onClick={() => onNavigate && onNavigate("projects")}
-            className="glossy-button w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-white flex items-center justify-center space-x-3 text-base shadow-xl group"
+          {/* Action Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex flex-wrap items-center gap-4 pt-2"
           >
-            <Rocket className="w-5 h-5 text-cyan-200 group-hover:translate-x-1 transition-transform" />
-            <span>Explore Projects</span>
-          </button>
+            <button
+              onClick={() => onNavigate && onNavigate("projects")}
+              className="glossy-button px-7 py-3.5 rounded-2xl font-bold text-white flex items-center space-x-3 text-sm sm:text-base shadow-xl group"
+            >
+              <Rocket className="w-5 h-5 text-cyan-200 group-hover:translate-x-1 transition-transform" />
+              <span>View Projects</span>
+              <ArrowRight className="w-4 h-4 text-cyan-200 group-hover:translate-x-1 transition-transform" />
+            </button>
 
-          <button
-            onClick={() => onNavigate && onNavigate("contact")}
-            className="glossy-button-secondary w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-cyan-200 hover:text-white flex items-center justify-center space-x-3 text-base"
-          >
-            <Mail className="w-5 h-5 text-cyan-400" />
-            <span>Get In Touch</span>
-          </button>
+            <button
+              onClick={() => onNavigate && onNavigate("contact")}
+              className="glossy-button-secondary px-7 py-3.5 rounded-2xl font-semibold text-cyan-200 hover:text-white flex items-center space-x-2.5 text-sm sm:text-base"
+            >
+              <Mail className="w-5 h-5 text-cyan-400" />
+              <span>Contact Me</span>
+            </button>
+          </motion.div>
         </motion.div>
 
-        {/* Scroll Indicator */}
+        {/* Right Column: Interactive 3D Developer Console HUD Window */}
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="mt-8 flex flex-col items-center justify-center text-cyan-400/80 cursor-pointer"
-          onClick={() => onNavigate && onNavigate("about")}
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+          className="lg:col-span-5 relative"
         >
-          <span className="text-xs font-mono tracking-widest text-gray-400 uppercase mb-1">
-            Scroll to Discover
-          </span>
-          <ChevronDown className="w-5 h-5 text-cyan-400" />
+          <div className="glossy-card rounded-3xl p-6 sm:p-8 border border-cyan-500/35 shadow-2xl relative overflow-hidden backdrop-blur-2xl group">
+            
+            {/* Top Terminal Header Bar */}
+            <div className="flex items-center justify-between border-b border-cyan-500/20 pb-4 mb-6">
+              <div className="flex items-center space-x-2">
+                <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                <span className="text-xs font-mono text-cyan-300/70 ml-2">dev-console.ts</span>
+              </div>
+              <div className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-[10px] font-mono text-cyan-300">
+                <Cpu className="w-3 h-3 text-cyan-400 animate-pulse" />
+                <span>SYS: ONLINE</span>
+              </div>
+            </div>
+
+            {/* Embedded 3D Scene Viewport Frame */}
+            <div className="h-64 sm:h-72 w-full relative rounded-2xl overflow-hidden border border-cyan-500/20 bg-[#070c18]/70 shadow-inner mb-6">
+              <HeroScene />
+              
+              {/* Overlay Hologram Corner Brackets */}
+              <div className="absolute top-2 left-2 text-[10px] font-mono text-cyan-400/60 pointer-events-none">
+                [3D MATRIX ACTIVE]
+              </div>
+              <div className="absolute bottom-2 right-2 text-[10px] font-mono text-cyan-400/60 pointer-events-none">
+                [ORBITAL CAMERA]
+              </div>
+            </div>
+
+            {/* Live Stack Badges */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs font-mono text-cyan-300/80">
+                <span className="flex items-center space-x-1">
+                  <Code2 className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Primary Tech Stack</span>
+                </span>
+                <span className="text-cyan-400 font-bold">2026 Ecosystem</span>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {featuredBadges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="px-3 py-1 rounded-xl glossy-pill border border-cyan-500/30 text-xs font-mono text-cyan-200 hover:border-cyan-400 hover:scale-105 transition-all cursor-default shadow-sm"
+                  >
+                    ⚡ {badge}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+          </div>
         </motion.div>
+
+      </div>
+
+      {/* Scroll Down Indicator */}
+      <motion.div
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 2, repeat: Infinity }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center text-cyan-400/80 cursor-pointer z-30"
+        onClick={() => onNavigate && onNavigate("about")}
+      >
+        <span className="text-[10px] font-mono tracking-widest text-gray-400 uppercase mb-1">
+          Scroll Down
+        </span>
+        <ChevronDown className="w-4 h-4 text-cyan-400" />
       </motion.div>
     </motion.section>
   );

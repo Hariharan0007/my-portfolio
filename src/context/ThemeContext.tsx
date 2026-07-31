@@ -16,6 +16,18 @@ export interface ThemeConfig {
 }
 
 export const themes: Record<ThemeId, ThemeConfig> = {
+  black: {
+    id: "black",
+    name: "Stealth Black",
+    primaryGlow: "#38bdf8",
+    accentColor: "#818cf8",
+    bgGradient: "radial-gradient(circle at 50% 50%, #09090b 0%, #000000 95%)",
+    gridColor: "rgba(56, 189, 248, 0.12)",
+    badgeBg: "rgba(255, 255, 255, 0.1)",
+    badgeText: "#ffffff",
+    borderGlow: "rgba(56, 189, 248, 0.35)",
+    iconColor: "text-sky-400",
+  },
   cyan: {
     id: "cyan",
     name: "Cyberpunk Cyan",
@@ -64,18 +76,6 @@ export const themes: Record<ThemeId, ThemeConfig> = {
     borderGlow: "rgba(245, 158, 11, 0.35)",
     iconColor: "text-amber-400",
   },
-  black: {
-    id: "black",
-    name: "Stealth Black",
-    primaryGlow: "#ffffff",
-    accentColor: "#a1a1aa",
-    bgGradient: "radial-gradient(circle at 50% 50%, #18181b 0%, #000000 90%)",
-    gridColor: "rgba(255, 255, 255, 0.15)",
-    badgeBg: "rgba(255, 255, 255, 0.12)",
-    badgeText: "#ffffff",
-    borderGlow: "rgba(255, 255, 255, 0.35)",
-    iconColor: "text-zinc-200",
-  },
 };
 
 interface ThemeContextType {
@@ -84,14 +84,14 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: themes.cyan,
+  theme: themes.black,
   setThemeId: () => {},
 });
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentThemeId, setCurrentThemeId] = useState<ThemeId>(() => {
     const saved = localStorage.getItem("portfolio_theme_id") as ThemeId;
-    return saved && themes[saved] ? saved : "cyan";
+    return saved && themes[saved] ? saved : "black";
   });
 
   const setThemeId = (id: ThemeId) => {
