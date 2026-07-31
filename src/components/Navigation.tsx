@@ -15,6 +15,8 @@ import {
   Trophy,
 } from "lucide-react";
 
+import ThemeSwitcher from "./ThemeSwitcher";
+
 interface NavigationProps {
   onNavigate: (sectionId: string) => void;
 }
@@ -132,6 +134,8 @@ const Navigation = ({ onNavigate }: NavigationProps) => {
 
         {/* Right Actions & Menu Trigger Button */}
         <div className="flex items-center space-x-3">
+          <ThemeSwitcher />
+
           <button
             onClick={() => handleNavigate("contact")}
             className="hidden sm:flex glossy-button px-5 py-2.5 rounded-2xl text-xs font-bold text-white shadow-xl shadow-cyan-500/20 items-center space-x-2"
