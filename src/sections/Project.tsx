@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Section from "./Main";
+import PerspectiveCarousel from "../components/PerspectiveCarousel";
 import { FolderGit2, ExternalLink, Sparkles, Layers, Zap } from "lucide-react";
 
 const ProjectSection = () => {
@@ -67,9 +67,10 @@ const ProjectSection = () => {
       subtitle="Selected works demonstrating full-stack architecture, 3D graphics, and responsive UI design."
       decoration="right"
       disableScene
+      fullWidth={true}
     >
       {/* Category Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+      <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -85,88 +86,88 @@ const ProjectSection = () => {
         ))}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8 text-left">
-        <AnimatePresence mode="wait">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="glossy-card glossy-card-hover rounded-3xl p-6 sm:p-8 border border-cyan-500/20 flex flex-col justify-between group"
-            >
-              <div>
-                {/* Card Header */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
-                      <Layers className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-mono text-cyan-400/80 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20 block">
-                        {project.status}
-                      </span>
-                    </div>
+      {/* 3D Coverflow Carousel Container */}
+      <PerspectiveCarousel
+        items={filteredProjects}
+        keyExtractor={(project) => project.title}
+        renderItem={(project, isActive) => (
+          <div
+            className={`glossy-card rounded-3xl p-6 sm:p-8 border flex flex-col justify-between group transition-all duration-300 ${
+              isActive
+                ? "border-cyan-400/50 bg-gradient-to-b from-[#0d1b2e]/90 to-[#070e1a]/95 shadow-2xl"
+                : "border-cyan-500/20 bg-[#0a1220]/70"
+            }`}
+          >
+            <div>
+              {/* Card Header */}
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                    <Layers className="w-5 h-5" />
                   </div>
-
-                  <div className="flex items-center space-x-2">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 hover:text-white hover:bg-cyan-500/20 transition-all"
-                      title="View Source Code"
-                    >
-                      <FolderGit2 className="w-4 h-4" />
-                    </a>
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 hover:text-white hover:bg-cyan-500/20 transition-all"
-                      title="View Live Demo"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
+                  <div>
+                    <span className="text-xs font-mono text-cyan-400/80 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20 block">
+                      {project.status}
+                    </span>
                   </div>
                 </div>
 
-                {/* Title & Performance Metric Badge */}
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-xl font-extrabold text-white group-hover:text-cyan-300 transition-colors">
-                    {project.title}
-                  </h3>
-                </div>
-
-                <div className="mb-4">
-                  <span className="text-[11px] font-mono text-cyan-300 bg-cyan-500/15 px-2.5 py-0.5 rounded-md border border-cyan-400/30 inline-flex items-center space-x-1">
-                    <Zap className="w-3 h-3 text-cyan-300" />
-                    <span>{project.metric}</span>
-                  </span>
-                </div>
-
-                <p className="text-gray-300 text-sm leading-relaxed mb-6 font-light">
-                  {project.description}
-                </p>
-              </div>
-
-              {/* Tech Badges */}
-              <div className="flex flex-wrap gap-2 pt-4 border-t border-cyan-500/20">
-                {project.tech.map((tech, techIndex) => (
-                  <span
-                    key={techIndex}
-                    className="px-3 py-1 rounded-full text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-400/30 flex items-center space-x-1"
+                <div className="flex items-center space-x-2">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 hover:text-white hover:bg-cyan-500/20 transition-all"
+                    title="View Source Code"
                   >
-                    <Sparkles className="w-3 h-3 text-cyan-400" />
-                    <span>{tech}</span>
-                  </span>
-                ))}
+                    <FolderGit2 className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 hover:text-white hover:bg-cyan-500/20 transition-all"
+                    title="View Live Demo"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
+
+              {/* Title & Performance Metric Badge */}
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-cyan-300 transition-colors">
+                  {project.title}
+                </h3>
+              </div>
+
+              <div className="mb-4">
+                <span className="text-[11px] font-mono text-cyan-300 bg-cyan-500/15 px-2.5 py-0.5 rounded-md border border-cyan-400/30 inline-flex items-center space-x-1">
+                  <Zap className="w-3 h-3 text-cyan-300" />
+                  <span>{project.metric}</span>
+                </span>
+              </div>
+
+              <p className="text-gray-300 text-sm leading-relaxed mb-6 font-light">
+                {project.description}
+              </p>
+            </div>
+
+            {/* Tech Badges */}
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-cyan-500/20">
+              {project.tech.map((tech, techIndex) => (
+                <span
+                  key={techIndex}
+                  className="px-3 py-1 rounded-full text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-400/30 flex items-center space-x-1"
+                >
+                  <Sparkles className="w-3 h-3 text-cyan-400" />
+                  <span>{tech}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      />
     </Section>
   );
 };

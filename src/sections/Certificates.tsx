@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
 import Section from "./Main";
-import { ShieldCheck, Award, Sparkles, CheckCircle2 } from "lucide-react";
+import PerspectiveCarousel from "../components/PerspectiveCarousel";
+import { ShieldCheck, Award, CheckCircle2 } from "lucide-react";
 
 const CertificateSection = () => {
   const certificates = [
@@ -67,16 +67,18 @@ const CertificateSection = () => {
       subtitle="Verified professional certifications and technical credentials."
       decoration="right"
       disableScene
+      fullWidth={true}
     >
-      <div className="grid md:grid-cols-2 gap-6 text-left">
-        {certificates.map((cert, index) => (
-          <motion.div
-            key={cert.title}
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.08 }}
-            className="glossy-card glossy-card-hover rounded-3xl p-6 sm:p-8 border border-cyan-500/20 flex flex-col justify-between group shadow-xl"
+      <PerspectiveCarousel
+        items={certificates}
+        keyExtractor={(cert) => cert.title}
+        renderItem={(cert, isActive) => (
+          <div
+            className={`glossy-card rounded-3xl p-6 sm:p-8 border flex flex-col justify-between group transition-all duration-300 shadow-xl ${
+              isActive
+                ? "border-cyan-400/50 bg-gradient-to-b from-[#0d1b2e]/90 to-[#070e1a]/95 shadow-2xl"
+                : "border-cyan-500/20 bg-[#0a1220]/70"
+            }`}
           >
             <div>
               {/* Header */}
@@ -121,9 +123,9 @@ const CertificateSection = () => {
                 ))}
               </div>
             </div>
-          </motion.div>
-        ))}
-      </div>
+          </div>
+        )}
+      />
     </Section>
   );
 };
