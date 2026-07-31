@@ -1,125 +1,123 @@
 import { motion } from "framer-motion";
-import { ExperienceScene } from "../motions/Experience";
-import { colors } from "../utils/Constants";
-import { textStyles } from "../utils/Typography";
-import {
-  staggerContainer,
-  staggerItem,
-  hoverScale,
-  hoverGlow,
-} from "../utils/Animations";
 import Section from "./Main";
+import { Briefcase, Calendar, Building2, CheckCircle2, Sparkles } from "lucide-react";
 
 const ExperienceSection = () => {
+  const experiences = [
+    {
+      role: "Full Stack Developer",
+      company: "5C Network",
+      period: "2023 - Present",
+      description:
+        "Leading the development of innovative web applications and mentoring junior developers. Spearheaded the migration of legacy systems to modern React, NestJS, and Node.js microservice architecture.",
+      achievements: [
+        "Proficient in building responsive front-end interfaces with React.js, Next.js, and Vite.js.",
+        "Experienced in developing high-performance back-end systems using Node.js, NestJS, and Express.",
+        "Skilled in managing relational (PostgreSQL) and non-relational databases (MongoDB, Redis).",
+        "Expertise in RESTful API development, integration, and performance tuning.",
+        "Collaborative team player in Agile/Scrum environments ensuring quality software delivery.",
+        "Improved application overall throughput & rendering performance by 40% through code optimization.",
+      ],
+      tech: [
+        "React",
+        "Node.js",
+        "TypeScript",
+        "AWS",
+        "Docker",
+        "MongoDB",
+        "PostgreSQL",
+        "Redis",
+      ],
+    },
+  ];
+
   return (
     <Section
-      title="Experience"
+      title="Work Experience"
       id="experience"
-      scene={<ExperienceScene />}
-      bgColor={`bg-gradient-to-tl from-[${colors.background5}] to-[${colors.accent4}]/10`}
+      subtitle="My professional career journey and contributions in software engineering."
       decoration="left"
       disableScene
     >
-      <motion.div className="space-y-8" {...staggerContainer}>
-        {[
-          {
-            role: "Full Stack Developer",
-            company: "5C Network",
-            period: "2023 - Present",
-            description:
-              "Leading the development of innovative web applications and mentoring junior developers. Spearheaded the migration of legacy systems to modern React and Node.js architecture.",
-            achievements: [
-              "Proficient in building responsive front-end interfaces with React.js, Next.js, and Vite.js.",
-              "Experienced in developing high-performance back-end systems using Node.js, NestJS, and Express.",
-              "Skilled in managing both relational (PostgreSQL) and non-relational databases (MongoDB, Redis) for optimized data solutions.",
-              "Expertise in RESTful API development, integration, and performance tuning.",
-              "Strong troubleshooting, debugging, and performance optimization skills to improve application efficiency.",
-              "Collaborative team player with experience in Agile/Scrum environments, ensuring timely and quality software delivery.",
-              "Improved application performance by 40% through code optimization",
-            ],
-            tech: [
-              "React",
-              "Node.js",
-              "TypeScript",
-              "AWS",
-              "Docker",
-              "MongoDB",
-            ],
-          },
-        ].map((exp) => (
+      <div className="space-y-8 text-left">
+        {experiences.map((exp, index) => (
           <motion.div
             key={exp.role}
-            className="p-6 rounded-lg backdrop-blur-sm shadow-sm"
-            style={{
-              backgroundColor: "rgba(26, 35, 50, 0.3)",
-              border: `1px solid ${colors.cyberpunk_grid}`,
-            }}
-            {...staggerItem}
-            {...hoverScale}
-            {...hoverGlow}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className="glossy-card rounded-3xl p-6 sm:p-10 border border-cyan-500/20 shadow-2xl relative"
           >
-            <div className="flex justify-between items-start mb-3">
-              <div>
-                <h3 style={textStyles.h4} className="mb-1">
-                  {exp.role}
-                </h3>
-                <p style={textStyles.accent} className="mb-1">
-                  {exp.company}
-                </p>
-                <p style={textStyles.body} className="text-sm opacity-80">
-                  {exp.period}
-                </p>
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-cyan-500/20 mb-6 gap-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shadow-inner">
+                  <Briefcase className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-extrabold text-white">
+                    {exp.role}
+                  </h3>
+                  <div className="flex items-center space-x-2 text-cyan-300 text-sm font-medium mt-1">
+                    <Building2 className="w-4 h-4" />
+                    <span>{exp.company}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glossy-pill text-xs font-mono text-cyan-300 border border-cyan-500/30 self-start sm:self-auto">
+                <Calendar className="w-3.5 h-3.5" />
+                <span>{exp.period}</span>
               </div>
             </div>
 
-            <p style={textStyles.body} className="mb-4">
+            {/* Description */}
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 font-light">
               {exp.description}
             </p>
 
-            <div className="mb-4">
-              <h4 style={textStyles.accent} className="mb-2 text-sm">
-                Key Achievements:
+            {/* Key Achievements */}
+            <div className="mb-8">
+              <h4 className="text-sm font-mono text-cyan-300 uppercase tracking-wider mb-4 flex items-center space-x-2">
+                <Sparkles className="w-4 h-4" />
+                <span>Key Contributions & Achievements</span>
               </h4>
-              <ul className="space-y-1">
+              <div className="grid sm:grid-cols-2 gap-3">
                 {exp.achievements.map((achievement, achIndex) => (
-                  <li
+                  <div
                     key={achIndex}
-                    style={textStyles.body}
-                    className="text-sm flex items-start"
+                    className="p-3 rounded-xl glossy-pill border border-cyan-500/15 flex items-start space-x-3 text-xs text-gray-300"
                   >
-                    <span
-                      className="mr-2 mt-1"
-                      style={{ color: colors.cyberpunk_cyan }}
-                    >
-                      •
-                    </span>
-                    {achievement}
-                  </li>
+                    <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                    <span className="leading-snug">{achievement}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {exp.tech.map((tech, techIndex) => (
-                <span
-                  key={techIndex}
-                  className="px-3 py-1 rounded-full text-sm"
-                  style={{
-                    backgroundColor: "rgba(0, 191, 255, 0.1)",
-                    color: colors.cyberpunk_cyan,
-                    border: `1px solid ${colors.cyberpunk_grid}`,
-                    fontFamily: "monospace",
-                  }}
-                >
-                  {tech}
-                </span>
-              ))}
+            {/* Technologies */}
+            <div className="pt-4 border-t border-cyan-500/20">
+              <span className="text-xs font-mono text-gray-400 uppercase tracking-wider block mb-3">
+                Technologies Used
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {exp.tech.map((tech, techIndex) => (
+                  <span
+                    key={techIndex}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-400/30"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
         ))}
-      </motion.div>
+      </div>
     </Section>
   );
 };
 
 export default ExperienceSection;
+

@@ -1,16 +1,19 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { colors } from "../utils/Constants";
-import { textStyles } from "../utils/Typography";
 import {
-  FaUser,
-  FaCode,
-  FaProjectDiagram,
-  FaBriefcase,
-  FaGraduationCap,
-  FaEnvelope,
-  FaTimes,
-} from "react-icons/fa";
+  User,
+  Code2,
+  FolderGit2,
+  Briefcase,
+  GraduationCap,
+  Mail,
+  X,
+  Menu,
+  Sparkles,
+  ChevronRight,
+  ShieldCheck,
+  Trophy,
+} from "lucide-react";
 
 interface NavigationProps {
   onNavigate: (sectionId: string) => void;
@@ -18,41 +21,47 @@ interface NavigationProps {
 
 const Navigation = ({ onNavigate }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("hero");
 
   const menuItems = [
-    { id: "about", label: "About", icon: FaUser, color: "#00BFFF" },
-    { id: "skills", label: "Skills", icon: FaCode, color: "#00FF88" },
-    {
-      id: "projects",
-      label: "Projects",
-      icon: FaProjectDiagram,
-      color: "#FF6B6B",
-    },
-    {
-      id: "experience",
-      label: "Experience",
-      icon: FaBriefcase,
-      color: "#4ECDC4",
-    },
-    {
-      id: "education",
-      label: "Education",
-      icon: FaGraduationCap,
-      color: "#45B7D1",
-    },
-    { id: "contact", label: "Contact", icon: FaEnvelope, color: "#96CEB4" },
+    { id: "about", label: "About", sub: "Bio & Background", icon: User, color: "#00BFFF", num: "01" },
+    { id: "skills", label: "Skills", sub: "Technologies & Stack", icon: Code2, color: "#00FF88", num: "02" },
+    { id: "projects", label: "Projects", sub: "Portfolio & Demos", icon: FolderGit2, color: "#FF6B6B", num: "03" },
+    { id: "experience", label: "Experience", sub: "Career & Leadership", icon: Briefcase, color: "#4ECDC4", num: "04" },
+    { id: "education", label: "Education", sub: "Academic Records", icon: GraduationCap, color: "#45B7D1", num: "05" },
+    { id: "certificates", label: "Certificates", sub: "Credentials & Courses", icon: ShieldCheck, color: "#F7B731", num: "06" },
+    { id: "awards", label: "Awards", sub: "Honors & Wins", icon: Trophy, color: "#A388EE", num: "07" },
+    { id: "contact", label: "Contact", sub: "Get In Touch", icon: Mail, color: "#96CEB4", num: "08" },
   ];
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  // Scroll position & active section detector
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+
+      // Section scroll spy logic
+      const sections = ["hero", ...menuItems.map((item) => item.id)];
+      const scrollPosition = window.scrollY + 200;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const sectionEl = document.getElementById(sections[i]);
+        if (sectionEl && sectionEl.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleNavigate = (sectionId: string) => {
     onNavigate(sectionId);
     setIsOpen(false);
   };
 
-  // Close menu on escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -62,7 +71,6 @@ const Navigation = ({ onNavigate }: NavigationProps) => {
 
     if (isOpen) {
       document.addEventListener("keydown", handleEscape);
-      // Prevent body scroll when menu is open
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "unset";
@@ -76,40 +84,81 @@ const Navigation = ({ onNavigate }: NavigationProps) => {
 
   return (
     <>
-      {/* Modern Menu Button */}
-      <motion.button
-        className="fixed top-4 right-4 md:top-6 md:right-6 z-50 p-3 md:p-4 rounded-2xl bg-gradient-to-br from-gray-900/90 to-gray-800/90 backdrop-blur-lg border border-cyan-400/30 hover:border-cyan-400/60 shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300 group"
-        onClick={toggleMenu}
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.95 }}
-        aria-label="Toggle navigation menu"
+      {/* Fixed Top Header Navbar */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 md:px-8 py-3 flex items-center justify-between ${
+          scrolled
+            ? "bg-[#070b14]/85 backdrop-blur-2xl border-b border-cyan-500/25 shadow-2xl py-3"
+            : "py-4 bg-gradient-to-b from-[#070b14]/90 to-transparent"
+        }`}
       >
-        <div className="w-6 h-6 flex flex-col justify-center items-center space-y-1.5">
-          <motion.span
-            className="w-6 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-400 block rounded-full"
-            animate={isOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-          />
-          <motion.span
-            className="w-6 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-400 block rounded-full"
-            animate={
-              isOpen ? { opacity: 0, scale: 0 } : { opacity: 1, scale: 1 }
-            }
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-          />
-          <motion.span
-            className="w-6 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-400 block rounded-full"
-            animate={isOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-          />
-        </div>
-      </motion.button>
+        {/* Brand Logo */}
+        <button
+          onClick={() => handleNavigate("hero")}
+          className="flex items-center space-x-3 px-4 py-2 rounded-2xl glossy-card border border-cyan-500/30 group hover:border-cyan-400 transition-all shadow-lg"
+        >
+          <div className="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 group-hover:rotate-12 transition-transform shadow-inner">
+            <Sparkles className="w-4 h-4 text-cyan-300" />
+          </div>
+          <div className="flex flex-col text-left">
+            <span className="font-mono text-xs font-bold text-gradient-cyan tracking-widest uppercase">
+              HARIHARAN P
+            </span>
+            <span className="text-[10px] text-cyan-400/70 font-mono leading-none">
+              Full Stack Dev
+            </span>
+          </div>
+        </button>
 
-      {/* Overlay */}
+        {/* Center Desktop Navigation Pill Bar */}
+        <nav className="hidden lg:flex items-center space-x-1 px-3 py-1.5 rounded-full glossy-card border border-cyan-500/30 shadow-2xl shadow-cyan-500/10">
+          {menuItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleNavigate(item.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 relative ${
+                  isActive
+                    ? "text-white bg-cyan-500/25 border border-cyan-400/40 shadow-lg shadow-cyan-500/20"
+                    : "text-gray-300 hover:text-cyan-300 hover:bg-cyan-500/10"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right Actions & Menu Trigger Button */}
+        <div className="flex items-center space-x-3">
+          <button
+            onClick={() => handleNavigate("contact")}
+            className="hidden sm:flex glossy-button px-5 py-2.5 rounded-2xl text-xs font-bold text-white shadow-xl shadow-cyan-500/20 items-center space-x-2"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Hire Me</span>
+          </button>
+
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-3 rounded-2xl glossy-card border border-cyan-400/40 hover:border-cyan-300 transition-all shadow-xl text-cyan-300 hover:text-white group flex items-center justify-center"
+            aria-label="Toggle Navigation Drawer"
+          >
+            {isOpen ? (
+              <X className="w-5 h-5 group-hover:scale-110 transition-transform text-cyan-300" />
+            ) : (
+              <Menu className="w-5 h-5 group-hover:scale-110 transition-transform text-cyan-300" />
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Overlay Backdrop */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md z-40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -119,106 +168,126 @@ const Navigation = ({ onNavigate }: NavigationProps) => {
         )}
       </AnimatePresence>
 
-      {/* Modern Navigation Menu */}
+      {/* Ultra Glossy Right Navigation Drawer */}
       <AnimatePresence>
         {isOpen && (
-          <motion.nav
-            className="fixed top-0 right-0 h-full w-80 md:w-96 bg-gradient-to-br from-gray-900/98 to-gray-800/98 backdrop-blur-xl border-l border-cyan-400/40 z-50 flex flex-col shadow-2xl overflow-y-auto"
+          <motion.aside
+            className="fixed top-0 right-0 h-full w-84 sm:w-96 bg-[#080d1a]/95 backdrop-blur-2xl border-l border-cyan-400/40 z-50 flex flex-col shadow-[0_0_80px_rgba(0,191,255,0.3)] overflow-hidden"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 300 }}
+            transition={{ type: "spring", damping: 26, stiffness: 280 }}
           >
-            {/* Modern Header */}
-            <div className="p-4 md:p-8 border-b border-cyan-400/30 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 flex-shrink-0">
-              <div className="flex items-center justify-between">
-                <h2
-                  style={textStyles.h3}
-                  className="text-cyan-400 font-bold text-lg md:text-xl"
-                >
-                  Navigation
-                </h2>
-                <motion.button
-                  onClick={() => setIsOpen(false)}
-                  className="p-2 rounded-full hover:bg-cyan-500/20 transition-colors duration-200"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <FaTimes className="w-4 h-4 md:w-5 md:h-5 text-cyan-400" />
-                </motion.button>
+            {/* Ambient Background Orbs inside drawer */}
+            <div className="absolute top-0 right-0 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+
+            {/* Drawer Top Header */}
+            <div className="relative z-10 p-6 border-b border-cyan-500/25 bg-gradient-to-r from-cyan-500/15 via-blue-500/10 to-transparent flex items-center justify-between shadow-lg">
+              <div className="flex items-center space-x-3.5">
+                <div className="w-10 h-10 rounded-2xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 shadow-inner">
+                  <Sparkles className="w-5 h-5 text-cyan-300" />
+                </div>
+                <div>
+                  <h2 className="text-white font-extrabold text-base font-mono tracking-wider">
+                    NAVIGATION
+                  </h2>
+                  <div className="flex items-center space-x-1.5 text-[10px] text-cyan-300 font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                    <span>SYSTEM READY • SELECT SECTION</span>
+                  </div>
+                </div>
               </div>
+
+              <button
+                onClick={() => setIsOpen(false)}
+                className="p-2.5 rounded-2xl glossy-card border border-cyan-500/30 text-cyan-300 hover:text-white hover:border-cyan-300 transition-all shadow-md group"
+                aria-label="Close Navigation"
+              >
+                <X className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
+              </button>
             </div>
 
-            {/* Modern Menu Items */}
-            <div className="flex-1 p-4 md:p-8 overflow-y-auto">
-              <ul className="space-y-2 md:space-y-3">
-                {menuItems.map((item, index) => {
-                  const IconComponent = item.icon;
-                  return (
-                    <motion.li
-                      key={item.id}
-                      initial={{ opacity: 0, x: 50 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
+            {/* Menu Links List */}
+            <div className="relative z-10 flex-1 p-5 sm:p-6 overflow-y-auto space-y-3">
+              {menuItems.map((item, index) => {
+                const IconComponent = item.icon;
+                const isActive = activeSection === item.id;
+
+                return (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, x: 40 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.04 }}
+                  >
+                    <button
+                      onClick={() => handleNavigate(item.id)}
+                      className={`w-full flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 group relative overflow-hidden ${
+                        isActive
+                          ? "bg-gradient-to-r from-cyan-500/25 via-blue-500/20 to-cyan-500/10 border-cyan-400/70 shadow-[0_0_25px_rgba(0,191,255,0.25)] text-white"
+                          : "glossy-card glossy-card-hover border-cyan-500/20 text-gray-300 hover:text-white"
+                      }`}
                     >
-                      <motion.button
-                        onClick={() => handleNavigate(item.id)}
-                        className="w-full flex items-center space-x-3 md:space-x-4 p-3 md:p-5 rounded-2xl bg-gradient-to-r from-gray-800/50 to-gray-700/50 hover:from-gray-700/70 hover:to-gray-600/70 border border-gray-600/30 hover:border-cyan-400/50 transition-all duration-300 group relative overflow-hidden"
-                        whileHover={{ scale: 1.02, y: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        {/* Icon Container */}
+                      {/* Glossy hover shimmer line */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+
+                      <div className="flex items-center space-x-4">
                         <div
-                          className="w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
+                          className="w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-md"
                           style={{
-                            backgroundColor: `${item.color}20`,
-                            border: `2px solid ${item.color}40`,
+                            backgroundColor: `${item.color}25`,
+                            border: `1px solid ${item.color}60`,
+                            boxShadow: isActive ? `0 0 15px ${item.color}50` : "none",
                           }}
                         >
                           <IconComponent
-                            className="w-5 h-5 md:w-6 md:h-6 transition-colors duration-300"
+                            className="w-5 h-5"
                             style={{ color: item.color }}
                           />
                         </div>
-
-                        {/* Label */}
-                        <div className="flex-1 text-left">
-                          <span
-                            style={textStyles.body}
-                            className="text-gray-300 group-hover:text-white font-medium transition-colors duration-300"
-                          >
+                        <div className="text-left">
+                          <span className="font-bold text-sm sm:text-base block text-white group-hover:text-cyan-200 transition-colors">
                             {item.label}
                           </span>
+                          <span className="text-[11px] text-cyan-400/70 font-mono block">
+                            {item.sub}
+                          </span>
                         </div>
+                      </div>
 
-                        {/* Hover Effect */}
-                        <motion.div
-                          className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                          initial={{ x: "-100%" }}
-                          whileHover={{ x: "0%" }}
-                          transition={{ duration: 0.3 }}
+                      <div className="flex items-center space-x-2">
+                        <span className="text-[11px] font-mono font-semibold text-cyan-500/60 group-hover:text-cyan-300 transition-colors">
+                          {item.num}
+                        </span>
+                        <ChevronRight
+                          className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 ${
+                            isActive ? "text-cyan-300" : "text-gray-500 group-hover:text-cyan-300"
+                          }`}
                         />
-                      </motion.button>
-                    </motion.li>
-                  );
-                })}
-              </ul>
+                      </div>
+                    </button>
+                  </motion.div>
+                );
+              })}
             </div>
 
-            {/* Modern Footer */}
-            <div className="p-4 md:p-6 border-t border-cyan-400/30 bg-gradient-to-r from-gray-800/30 to-gray-700/30 flex-shrink-0">
-              <div className="flex items-center justify-center space-x-2">
-                <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-                <p
-                  style={textStyles.code}
-                  className="text-gray-400 text-xs md:text-sm"
-                >
-                  Press ESC to close
-                </p>
-                <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+            {/* Drawer Footer Actions */}
+            <div className="relative z-10 p-6 border-t border-cyan-500/25 bg-gradient-to-t from-[#060a14] to-transparent space-y-4">
+              <button
+                onClick={() => handleNavigate("contact")}
+                className="w-full glossy-button py-4 rounded-2xl font-extrabold text-white flex items-center justify-center space-x-3 text-sm shadow-2xl group"
+              >
+                <Mail className="w-4 h-4 text-cyan-200 group-hover:scale-110 transition-transform" />
+                <span>Get In Touch</span>
+              </button>
+
+              <div className="flex items-center justify-between text-xs font-mono text-cyan-400/60 pt-1">
+                <span>HARIHARAN P</span>
+                <span>PORTFOLIO v2.0</span>
               </div>
             </div>
-          </motion.nav>
+          </motion.aside>
         )}
       </AnimatePresence>
     </>
@@ -226,3 +295,6 @@ const Navigation = ({ onNavigate }: NavigationProps) => {
 };
 
 export default Navigation;
+
+
+

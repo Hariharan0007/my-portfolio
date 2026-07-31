@@ -15,6 +15,8 @@ import CertificateSection from "./sections/Certificates";
 import AwardsSection from "./sections/Awards";
 import ContactSection from "./sections/Contact";
 
+import Navigation from "./components/Navigation";
+
 // Import local font CSS
 import "./assets/fonts/fonts.css";
 
@@ -45,6 +47,7 @@ function App() {
       <CursorTrail />
       <ProgressBar />
       <ScrollToTop />
+      <Navigation onNavigate={handleNavigate} />
       <div className="relative z-10">
         <HeroSection opacity={opacity} onNavigate={handleNavigate} />
         <AboutSection />

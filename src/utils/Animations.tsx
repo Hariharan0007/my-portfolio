@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, TargetAndTransition, Transition } from "framer-motion";
 
 // Page transition animations
 export const pageVariants = {
@@ -246,9 +246,9 @@ export const loadingDots = {
 
 // Utility function to create custom animations
 export const createCustomAnimation = (
-  initial: any,
-  animate: any,
-  transition: any = { duration: 0.5, ease: "easeOut" }
+  initial: TargetAndTransition | Record<string, unknown>,
+  animate: TargetAndTransition | Record<string, unknown>,
+  transition: Transition = { duration: 0.5, ease: "easeOut" }
 ) => ({
   initial,
   animate,

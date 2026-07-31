@@ -1,11 +1,10 @@
 import { motion, MotionValue } from "framer-motion";
 import { HeroScene } from "../motions/Hero";
-import { textStyles, typography } from "../utils/Typography";
-import { fadeInUp, cyberpunkGlow } from "../utils/Animations";
 import TypingEffect from "../components/TypingEffect";
 import SkillIcons from "../components/SkillIcons";
 import Navigation from "../components/Navigation";
 import { useState, useEffect } from "react";
+import { Rocket, Mail, ChevronDown, Sparkles } from "lucide-react";
 
 interface HeroSectionProps {
   opacity: MotionValue<number>;
@@ -15,123 +14,127 @@ interface HeroSectionProps {
 const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
   const [showName, setShowName] = useState(false);
   const [showTitle, setShowTitle] = useState(false);
-  const [showScrollText, setShowScrollText] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Check if screen is mobile
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  const [showActions, setShowActions] = useState(false);
 
   useEffect(() => {
-    // Start the first typing effect after a short delay
     const timer = setTimeout(() => {
       setShowName(true);
-    }, 500);
+    }, 300);
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <motion.section
-      className="min-h-screen flex items-center justify-center relative z-10"
+      id="hero"
+      className="min-h-screen flex items-center justify-center relative z-10 px-4 pt-28 pb-16 overflow-hidden"
       style={{
         opacity,
         backgroundColor: "transparent",
       }}
     >
-      <div className="absolute inset-0 z-0 opacity-20">
+      {/* Background Orbs */}
+      <div className="glow-orb-cyan w-[600px] h-[600px] -top-30 -left-30 opacity-40" />
+      <div className="glow-orb-purple w-[500px] h-[500px] -bottom-20 -right-20 opacity-30" />
+
+      {/* 3D Scene */}
+      <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
         <HeroScene />
       </div>
 
-      {/* Skill Icons */}
+      {/* Floating Skill Icons */}
       <SkillIcons />
 
-      {/* Navigation */}
-      {onNavigate && <Navigation onNavigate={onNavigate} />}
-
+      {/* Glossy Hero Card Container */}
       <motion.div
-        {...fadeInUp}
-        className="text-center relative z-30 px-4 md:px-0"
-        style={{
-          // background: "rgba(0, 0, 0, 0.1)",
-          // backdropFilter: "blur(10px)",
-          // borderRadius: "20px",
-          padding: "2rem",
-          margin: "0 auto",
-          maxWidth: "600px",
-        }}
+        initial={{ opacity: 0, scale: 0.9, y: 30 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="glossy-card rounded-3xl p-8 sm:p-12 md:p-16 max-w-3xl w-full text-center relative z-30 shadow-2xl border border-cyan-500/30"
       >
-        {showName && (
-          <motion.div className="mb-2 md:mb-4" {...cyberpunkGlow}>
-            <TypingEffect
-              text="Hariharan P"
-              speed={120}
-              delay={0}
-              style={{
-                ...textStyles.h1,
-                fontSize: isMobile ? "2.5rem" : textStyles.h1.fontSize,
-                lineHeight: isMobile ? "1.1" : textStyles.h1.lineHeight,
-              }}
-              onComplete={() => setShowTitle(true)}
-            />
-          </motion.div>
-        )}
-        {showTitle && (
-          <motion.div
-            className="mb-4 md:mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <TypingEffect
-              text="Full Stack Developer"
-              speed={100}
-              delay={0}
-              style={{
-                ...textStyles.h3,
-                fontSize: isMobile ? "1.25rem" : textStyles.h3.fontSize,
-                lineHeight: isMobile ? "1.3" : textStyles.h3.lineHeight,
-              }}
-              onComplete={() => setShowScrollText(true)}
-            />
-          </motion.div>
-        )}
-        {showScrollText && (
-          <motion.div
-            className="mb-4 md:mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <TypingEffect
-              text="Scroll to explore"
-              speed={80}
-              delay={0}
-              style={{
-                ...textStyles.accent,
-                fontSize: isMobile ? "0.875rem" : textStyles.accent.fontSize,
-                lineHeight: isMobile ? "1.4" : textStyles.accent.lineHeight,
-              }}
-            />
-          </motion.div>
-        )}
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="text-xl md:text-3xl"
-          style={{
-            color: typography.textColor.cyan,
-            textShadow: typography.textShadow.glowBlue,
-            fontFamily: typography.fontFamily.primary,
-          }}
+        {/* Availability Badge */}
+        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glossy-pill text-xs font-mono text-cyan-300 mb-6 shadow-lg shadow-cyan-500/10">
+          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
+          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 absolute" />
+          <span className="tracking-wider uppercase font-semibold">
+            Available for New Projects & Roles
+          </span>
+        </div>
+
+        {/* Name Typing Animation */}
+        <div className="mb-4 min-h-[4rem] flex items-center justify-center">
+          {showName && (
+            <div className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
+              <span className="text-gradient-cyan drop-shadow-[0_10px_25px_rgba(0,191,255,0.4)]">
+                <TypingEffect
+                  text="Hariharan P"
+                  speed={100}
+                  delay={0}
+                  onComplete={() => setShowTitle(true)}
+                />
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Title Subtext */}
+        <div className="mb-8 min-h-[2.5rem] flex items-center justify-center">
+          {showTitle && (
+            <p className="text-xl sm:text-2xl font-medium text-cyan-200 tracking-wide font-mono">
+              <TypingEffect
+                text="Full Stack Developer & Software Engineer"
+                speed={60}
+                delay={0}
+                onComplete={() => setShowActions(true)}
+              />
+            </p>
+          )}
+        </div>
+
+        {/* Hero Bio Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+          transition={{ duration: 0.6 }}
+          className="text-gray-300 max-w-xl mx-auto text-base sm:text-lg mb-10 leading-relaxed font-light"
         >
-          ↓
+          Crafting high-performance web applications, scalable backend systems, and interactive 3D digital experiences with modern web technologies.
+        </motion.p>
+
+        {/* Glossy Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4"
+        >
+          <button
+            onClick={() => onNavigate && onNavigate("projects")}
+            className="glossy-button w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-white flex items-center justify-center space-x-3 text-base shadow-xl group"
+          >
+            <Rocket className="w-5 h-5 text-cyan-200 group-hover:translate-x-1 transition-transform" />
+            <span>Explore Projects</span>
+          </button>
+
+          <button
+            onClick={() => onNavigate && onNavigate("contact")}
+            className="glossy-button-secondary w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-cyan-200 hover:text-white flex items-center justify-center space-x-3 text-base"
+          >
+            <Mail className="w-5 h-5 text-cyan-400" />
+            <span>Get In Touch</span>
+          </button>
+        </motion.div>
+
+        {/* Scroll Indicator */}
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="mt-8 flex flex-col items-center justify-center text-cyan-400/80 cursor-pointer"
+          onClick={() => onNavigate && onNavigate("about")}
+        >
+          <span className="text-xs font-mono tracking-widest text-gray-400 uppercase mb-1">
+            Scroll to Discover
+          </span>
+          <ChevronDown className="w-5 h-5 text-cyan-400" />
         </motion.div>
       </motion.div>
     </motion.section>
@@ -139,3 +142,4 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
 };
 
 export default HeroSection;
+

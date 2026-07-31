@@ -1,142 +1,126 @@
 import { motion } from "framer-motion";
-import { EducationScene } from "../motions/Education";
-import { colors } from "../utils/Constants";
-import { textStyles } from "../utils/Typography";
-import {
-  staggerContainer,
-  staggerItem,
-  hoverScale,
-  hoverGlow,
-} from "../utils/Animations";
 import Section from "./Main";
+import { GraduationCap, Building2, Calendar, Award, BookOpen, CheckCircle2 } from "lucide-react";
 
 const EducationSection = () => {
+  const educationList = [
+    {
+      degree: "Bachelor of Engineering (B.E.)",
+      institution: "Dr. N.G.P. Institute of Technology",
+      period: "2020 - 2024",
+      details: "Computer Science and Engineering",
+      gpa: "CGPA: 8.5 / 10",
+      achievements: [
+        "Graduated with First Class Honors",
+        "Organized technical workshops and events",
+        "Active hackathon contestant",
+        "Pet Project: Seminar Hall Booking System",
+        "Capstone Project: ML-based Crop Recommendation Engine",
+      ],
+      relevantCourses: [
+        "Data Structures & Algorithms",
+        "Database Systems",
+        "Software Engineering",
+        "Computer Networks",
+        "Web Technologies",
+        "Machine Learning",
+      ],
+    },
+    {
+      degree: "Higher Secondary Certificate (HSC)",
+      institution: "Sri Kumaran Matric Higher Secondary School",
+      period: "2018 - 2020",
+      details: "Science & Computer Science Stream",
+      gpa: "Score: 88%",
+      achievements: [
+        "Scored 88% in HSC Board Examinations",
+        "State-level Science Exhibition distinction",
+        "Class Representative for Computer Science",
+      ],
+      relevantCourses: [
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Computer Science",
+      ],
+    },
+  ];
+
   return (
     <Section
       title="Education"
       id="education"
-      scene={<EducationScene />}
-      bgColor={`bg-gradient-to-br from-[${colors.background1}] to-[${colors.accent2}]/10`}
+      subtitle="Academic background and foundational engineering coursework."
       decoration="left"
       disableScene
     >
-      <motion.div className="space-y-8" {...staggerContainer}>
-        {[
-          {
-            degree: "Bachelor of Engineering",
-            institution: "Dr. N.G.P. Institute of Technology",
-            period: "2020 - 2024",
-            details: "Computer Science and Engineering",
-            gpa: "8.5/10",
-            achievements: [
-              "Graduated with First Class Honors",
-              "Organized multiple events and workshops",
-              "Participated in multiple hackathons",
-              "Specialized in Web Development",
-              "Pet Project: Seminar Hall Booking System",
-              "Final Year Project: ML - Location Based Crop Recommendation System",
-            ],
-            relevantCourses: [
-              "Data Structures and Algorithms",
-              "Database Management Systems",
-              "Software Engineering",
-              "Computer Networks",
-              "Web Technologies",
-              "Machine Learning",
-            ],
-          },
-          {
-            degree: "Higher Secondary",
-            institution: "Sri Kumaran Matric Higher Secondary School",
-            period: "2018 - 2020",
-            details: "Science Stream with Computer Science",
-            gpa: "88%",
-            achievements: [
-              "Scored 88% in final exams",
-              "Active member of Science Club",
-              "Participated in multiple science fairs",
-              "Won 2nd place in State-level Science Exhibition",
-              "Class Representative for Computer Science",
-            ],
-            relevantCourses: [
-              "Mathematics",
-              "Physics",
-              "Chemistry",
-              "Computer Science",
-              "English",
-            ],
-          },
-        ].map((edu) => (
+      <div className="space-y-8 text-left">
+        {educationList.map((edu, index) => (
           <motion.div
             key={edu.degree}
-            className="p-6 rounded-lg backdrop-blur-sm shadow-sm"
-            style={{
-              backgroundColor: "rgba(26, 35, 50, 0.3)",
-              border: `1px solid ${colors.cyberpunk_grid}`,
-            }}
-            {...staggerItem}
-            {...hoverScale}
-            {...hoverGlow}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className="glossy-card rounded-3xl p-6 sm:p-8 border border-cyan-500/20 shadow-2xl relative"
           >
-            <div className="flex justify-between items-start mb-3">
-              <div>
-                <h3 style={textStyles.h4} className="mb-1">
-                  {edu.degree}
-                </h3>
-                <p style={textStyles.accent} className="mb-1">
-                  {edu.institution}
-                </p>
-                <p style={textStyles.body} className="text-sm opacity-80 mb-1">
-                  {edu.period}
-                </p>
-                <p style={textStyles.body} className="text-sm mb-1">
-                  {edu.details}
-                </p>
-                <p style={textStyles.accent} className="text-sm">
-                  GPA: {edu.gpa}
-                </p>
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-cyan-500/20 mb-6 gap-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shadow-inner">
+                  <GraduationCap className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-extrabold text-white">
+                    {edu.degree}
+                  </h3>
+                  <div className="flex items-center space-x-2 text-cyan-300 text-sm font-medium mt-1">
+                    <Building2 className="w-4 h-4" />
+                    <span>{edu.institution}</span>
+                  </div>
+                  <p className="text-xs text-gray-400 mt-0.5">{edu.details}</p>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:items-end space-y-2">
+                <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glossy-pill text-xs font-mono text-cyan-300 border border-cyan-500/30">
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>{edu.period}</span>
+                </div>
+                <div className="inline-flex items-center space-x-1.5 text-xs font-mono text-cyan-400 font-semibold">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>{edu.gpa}</span>
+                </div>
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-4 mb-4">
+            {/* Achievements & Coursework Grid */}
+            <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 style={textStyles.accent} className="mb-2 text-sm">
-                  Key Achievements:
+                <h4 className="text-xs font-mono text-cyan-300 uppercase tracking-wider mb-3 flex items-center space-x-2">
+                  <Award className="w-4 h-4 text-cyan-400" />
+                  <span>Highlights & Achievements</span>
                 </h4>
-                <ul className="space-y-1">
-                  {edu.achievements.map((achievement, achIndex) => (
-                    <li
-                      key={achIndex}
-                      style={textStyles.body}
-                      className="text-sm flex items-start"
-                    >
-                      <span
-                        className="mr-2 mt-1"
-                        style={{ color: colors.cyberpunk_cyan }}
-                      >
-                        •
-                      </span>
-                      {achievement}
-                    </li>
+                <div className="space-y-2">
+                  {edu.achievements.map((ach, aIdx) => (
+                    <div key={aIdx} className="flex items-start space-x-2.5 text-xs text-gray-300">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                      <span>{ach}</span>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
 
               <div>
-                <h4 style={textStyles.accent} className="mb-2 text-sm">
-                  Relevant Courses:
+                <h4 className="text-xs font-mono text-cyan-300 uppercase tracking-wider mb-3 flex items-center space-x-2">
+                  <BookOpen className="w-4 h-4 text-cyan-400" />
+                  <span>Core Coursework</span>
                 </h4>
                 <div className="flex flex-wrap gap-2">
-                  {edu.relevantCourses.map((course, courseIndex) => (
+                  {edu.relevantCourses.map((course, cIdx) => (
                     <span
-                      key={courseIndex}
-                      className="px-3 py-1 rounded-full text-sm"
-                      style={{
-                        backgroundColor: "rgba(0, 191, 255, 0.1)",
-                        color: colors.cyberpunk_cyan,
-                        border: `1px solid ${colors.cyberpunk_grid}`,
-                        fontFamily: "monospace",
-                      }}
+                      key={cIdx}
+                      className="px-3 py-1 rounded-full text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-400/30"
                     >
                       {course}
                     </span>
@@ -146,9 +130,10 @@ const EducationSection = () => {
             </div>
           </motion.div>
         ))}
-      </motion.div>
+      </div>
     </Section>
   );
 };
 
 export default EducationSection;
+

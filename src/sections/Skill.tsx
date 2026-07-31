@@ -1,225 +1,101 @@
 import { motion } from "framer-motion";
-import React, { useState, useEffect } from "react";
-import { SkillsScene } from "../motions/Skills";
-import { colors } from "../utils/Constants";
-import { textStyles } from "../utils/Typography";
-import { hoverScale, hoverGlow } from "../utils/Animations";
-import SmoothScrollTransition from "../components/SmoothScrollTransition";
+import { useState } from "react";
 import Section from "./Main";
 import { skills, Skill } from "../utils/SkillsData";
-
-const SkillCard = ({
-  skill,
-  index,
-  isMobile = false,
-}: {
-  skill: Skill;
-  index: number;
-  isMobile?: boolean;
-}) => {
-  if (isMobile) {
-    return (
-      <div
-        className="p-3 rounded-lg backdrop-blur-sm shadow-md flex-shrink-0 flex flex-col items-center justify-center gap-1 w-24 h-20"
-        style={{
-          backgroundColor: "rgba(26, 35, 50, 0.3)",
-          border: `1px solid ${colors.cyberpunk_grid}`,
-        }}
-      >
-        {React.cloneElement(skill.icon, {
-          size: 20,
-          color: skill.color || skill.icon.props.color,
-        })}
-        <p
-          style={textStyles.body}
-          className="text-center text-xs leading-tight"
-        >
-          {skill.name}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <SmoothScrollTransition
-      direction="up"
-      delay={0.2 + index * 0.1}
-      threshold={0.1}
-    >
-      <motion.div
-        className="p-6 rounded-lg backdrop-blur-sm shadow-md flex-shrink-0 flex flex-col items-center justify-center gap-3 w-52 h-40"
-        style={{
-          backgroundColor: "rgba(26, 35, 50, 0.3)",
-          border: `1px solid ${colors.cyberpunk_grid}`,
-        }}
-        {...hoverScale}
-        {...hoverGlow}
-      >
-        {React.cloneElement(skill.icon, {
-          size: 48,
-          color: skill.color || skill.icon.props.color,
-        })}
-        <p style={textStyles.body} className="text-center">
-          {skill.name}
-        </p>
-      </motion.div>
-    </SmoothScrollTransition>
-  );
-};
-
-const MarqueeRow = ({
-  skills,
-  direction = "left",
-  isMobile = false,
-}: {
-  skills: Skill[];
-  direction?: "left" | "right";
-  isMobile?: boolean;
-}) => {
-  const from = direction === "left" ? "0%" : "-100%";
-  const to = direction === "left" ? "-100%" : "0%";
-
-  if (isMobile) {
-    return (
-      <motion.div
-        className="flex gap-4 overflow-hidden"
-        initial={{ x: from }}
-        animate={{ x: to }}
-        transition={{
-          duration: 30,
-          ease: "linear",
-          repeat: Infinity,
-        }}
-      >
-        {[...skills, ...skills].map((skill, index) => (
-          <SkillCard
-            key={`${skill.name}-${index}`}
-            skill={skill}
-            index={index}
-            isMobile={true}
-          />
-        ))}
-      </motion.div>
-    );
-  }
-
-  return (
-    <motion.div
-      className="flex gap-8"
-      initial={{ x: from }}
-      animate={{ x: to }}
-      transition={{
-        duration: 60,
-        ease: "linear",
-        repeat: Infinity,
-      }}
-    >
-      {[...skills, ...skills].map((skill, index) => (
-        <SkillCard key={`${skill.name}-${index}`} skill={skill} index={index} />
-      ))}
-    </motion.div>
-  );
-};
-
-const MobileSkillsGrid = ({ skills }: { skills: Skill[] }) => {
-  const [visibleSkills, setVisibleSkills] = useState<Skill[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [slidingOut, setSlidingOut] = useState<number[]>([]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (currentIndex < skills.length) {
-        setVisibleSkills((prev) => [...prev, skills[currentIndex]]);
-        setCurrentIndex((prev) => prev + 1);
-
-        if (visibleSkills.length === 6) {
-          setSlidingOut([0, 1]);
-
-          setTimeout(() => {
-            setVisibleSkills((prev) => prev.slice(2));
-            setSlidingOut([]);
-          }, 600);
-        }
-      } else {
-        setVisibleSkills([]);
-        setCurrentIndex(0);
-        setSlidingOut([]);
-      }
-    }, 1000); // Each card appears every 1 second for better visibility
-
-    return () => clearInterval(interval);
-  }, [currentIndex, skills]);
-
-  return (
-    <div className="w-full overflow-hidden relative min-h-[200px]">
-      <div className="flex flex-wrap gap-4 justify-center px-4">
-        {visibleSkills.map((skill, index) => {
-          const isSlidingOut = slidingOut.includes(index);
-          const isLeftCard = index % 2 === 0; // Even indices are left cards
-
-          return (
-            <motion.div
-              key={`${skill.name}-${index}`}
-              initial={{ y: 100, opacity: 0 }}
-              animate={{
-                y: 0,
-                opacity: 1,
-                x: isSlidingOut ? (isLeftCard ? -150 : 150) : 0,
-              }}
-              transition={{
-                duration: 0.8,
-                ease: "easeOut",
-              }}
-              className="mb-3"
-            >
-              <SkillCard skill={skill} index={index} isMobile={true} />
-            </motion.div>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
+import { Code2, Cpu, Database, Layout, Terminal } from "lucide-react";
 
 const SkillSection = () => {
-  const [isMobile, setIsMobile] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<string>("All");
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+  const categories = [
+    { name: "All", icon: Cpu },
+    { name: "Frontend", icon: Layout },
+    { name: "Backend", icon: Code2 },
+    { name: "Database & Cloud", icon: Database },
+    { name: "DevOps & Tools", icon: Terminal },
+  ];
 
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
+  const getCategory = (skillName: string): string => {
+    const name = skillName.toLowerCase();
+    if (["react", "next.js", "typescript", "react native", "three.js", "framer motion", "tailwind css"].includes(name)) {
+      return "Frontend";
+    }
+    if (["node.js", "express", "nest.js", "python", "flask", "django", "fastapi", "java", "rest api"].includes(name)) {
+      return "Backend";
+    }
+    if (["mongodb", "redis", "firebase", "postgresql", "nocodb"].includes(name)) {
+      return "Database & Cloud";
+    }
+    return "DevOps & Tools";
+  };
 
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  const skillsRow1 = skills.slice(0, Math.ceil(skills.length / 2));
-  const skillsRow2 = skills.slice(Math.ceil(skills.length / 2));
+  const filteredSkills = activeCategory === "All"
+    ? skills
+    : skills.filter((s) => getCategory(s.name) === activeCategory);
 
   return (
     <Section
-      title="Skills"
+      title="Skills & Technologies"
       id="skills"
-      scene={<SkillsScene />}
-      bgColor={`bg-gradient-to-bl from-[${colors.background2}] to-[${colors.accent2}]/10`}
+      subtitle="A comprehensive overview of tools, frameworks, and programming languages I work with."
       decoration="right"
       fullWidth
       disableScene
     >
-      <div className="w-full overflow-hidden py-8">
-        {isMobile ? (
-          <MobileSkillsGrid skills={skills} />
-        ) : (
-          <div className="flex flex-col gap-20">
-            <MarqueeRow skills={skillsRow1} direction="left" />
-            <MarqueeRow skills={skillsRow2} direction="right" />
-          </div>
-        )}
+      <div className="space-y-10">
+        {/* Category Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {categories.map((cat) => {
+            const IconComp = cat.icon;
+            const isActive = activeCategory === cat.name;
+            return (
+              <button
+                key={cat.name}
+                onClick={() => setActiveCategory(cat.name)}
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold flex items-center space-x-2 transition-all duration-300 ${
+                  isActive
+                    ? "glossy-button text-white shadow-lg shadow-cyan-500/20 scale-105"
+                    : "glossy-pill text-gray-300 hover:text-cyan-300 border border-cyan-500/20"
+                }`}
+              >
+                <IconComp className="w-4 h-4" />
+                <span>{cat.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Skills Grid */}
+        <motion.div
+          layout
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 px-2"
+        >
+          {filteredSkills.map((skill: Skill, index: number) => (
+            <motion.div
+              layout
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.3, delay: index * 0.03 }}
+              key={skill.name}
+              className="glossy-card glossy-card-hover rounded-2xl p-5 border border-cyan-500/20 flex flex-col items-center justify-center gap-3 text-center group cursor-pointer"
+            >
+              <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-400/20 group-hover:scale-110 group-hover:bg-cyan-500/20 transition-all">
+                {skill.icon}
+              </div>
+              <span className="text-sm font-semibold text-gray-200 group-hover:text-cyan-300 transition-colors">
+                {skill.name}
+              </span>
+              <span className="text-[10px] font-mono text-cyan-400/70 bg-cyan-500/10 px-2 py-0.5 rounded-full">
+                {getCategory(skill.name)}
+              </span>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </Section>
   );
 };
 
 export default SkillSection;
+
