@@ -4,6 +4,7 @@ import TypingEffect from "../components/TypingEffect";
 import SkillIcons from "../components/SkillIcons";
 import { useState, useEffect } from "react";
 import { Rocket, Mail, ChevronDown, Sparkles, Terminal, Code2, Cpu, FileText, ArrowRight } from "lucide-react";
+import heroImage from "../assets/hero.png";
 
 interface HeroSectionProps {
   opacity: MotionValue<number>;
@@ -178,16 +179,27 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
               </div>
             </div>
 
-            {/* Embedded 3D Scene Viewport Frame */}
-            <div className="h-64 sm:h-72 w-full relative rounded-2xl overflow-hidden border border-cyan-500/20 bg-[#070c18]/70 shadow-inner mb-6">
-              <HeroScene />
+            {/* Embedded Developer Hero Image Frame inside HUD Console */}
+            <div className="h-64 sm:h-76 w-full relative rounded-2xl overflow-hidden border border-cyan-500/30 bg-[#070c18]/80 shadow-2xl mb-6 group/img">
+              {/* Sci-Fi Scanline Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent bg-[length:100%_4px] pointer-events-none z-10 opacity-70" />
               
+              {/* Hero Image */}
+              <img
+                src={heroImage}
+                alt="Hariharan Developer Profile"
+                className="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
+              />
+
+              {/* Holographic Glowing Glass Vignette */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070c18] via-transparent to-cyan-500/10 pointer-events-none" />
+
               {/* Overlay Hologram Corner Brackets */}
-              <div className="absolute top-2 left-2 text-[10px] font-mono text-cyan-400/60 pointer-events-none">
-                [3D MATRIX ACTIVE]
+              <div className="absolute top-3 left-3 text-[10px] font-mono text-cyan-300 bg-black/60 px-2 py-0.5 rounded-full border border-cyan-500/40 pointer-events-none z-20 backdrop-blur-md">
+                [DEV_AVATAR: ONLINE]
               </div>
-              <div className="absolute bottom-2 right-2 text-[10px] font-mono text-cyan-400/60 pointer-events-none">
-                [ORBITAL CAMERA]
+              <div className="absolute bottom-3 right-3 text-[10px] font-mono text-cyan-300 bg-black/60 px-2 py-0.5 rounded-full border border-cyan-500/40 pointer-events-none z-20 backdrop-blur-md">
+                [HARIHARAN_P]
               </div>
             </div>
 
