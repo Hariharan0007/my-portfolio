@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
+import CyberpunkTerminal from "../components/CyberpunkTerminal";
 
 const AboutSection = () => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -134,6 +135,9 @@ const AboutSection = () => {
             </div>
           </div>
         </div>
+
+        {/* Interactive Cyberpunk Terminal */}
+        <CyberpunkTerminal />
 
         {/* Services Grid */}
         <div>

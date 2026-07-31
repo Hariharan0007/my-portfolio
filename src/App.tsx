@@ -16,6 +16,7 @@ import AwardsSection from "./sections/Awards";
 import ContactSection from "./sections/Contact";
 
 import Navigation from "./components/Navigation";
+import Footer from "./components/Footer";
 
 // Import local font CSS
 import "./assets/fonts/fonts.css";
@@ -58,6 +59,7 @@ function App() {
         <CertificateSection />
         <AwardsSection />
         <ContactSection />
+        <Footer onNavigate={handleNavigate} />
       </div>
     </div>
   );
