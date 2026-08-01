@@ -143,13 +143,16 @@ export function PerspectiveCarousel<T>({
               const rotateY = -orbitAngle * (180 / Math.PI); // Facing tangent to orbital curve
               const rotateX = Math.cos(orbitAngle) * 6; // Subtle orbital pitch
               const scale = isActive ? 1.02 : Math.max(0.68, 0.88 + Math.cos(orbitAngle) * 0.14);
-              const opacity = isActive ? 1 : Math.max(0.3, 0.75 + Math.cos(orbitAngle) * 0.25);
+              const isBackSide = Math.cos(orbitAngle) < -0.1;
+              const opacity = isActive ? 1 : isBackSide ? 0 : Math.max(0.25, 0.75 + Math.cos(orbitAngle) * 0.25);
               const zIndex = Math.round(30 + Math.cos(orbitAngle) * 20);
 
               return (
                 <motion.div
                   key={keyExtractor(item, index)}
-                  className="absolute top-0 w-full max-w-xl sm:max-w-2xl cursor-pointer px-2"
+                  className={`absolute top-0 w-full max-w-xl sm:max-w-2xl cursor-pointer px-2 ${
+                    isBackSide ? "pointer-events-none" : ""
+                  }`}
                   style={{
                     zIndex,
                     transformStyle: "preserve-3d",

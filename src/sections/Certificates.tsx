@@ -85,10 +85,10 @@ const CertificateSection = () => {
         keyExtractor={(cert) => cert.title}
         renderItem={(cert, isActive) => (
           <div
-            className={`glossy-card rounded-3xl p-6 sm:p-8 border flex flex-col justify-between group transition-all duration-300 shadow-xl ${
+            className={`rounded-3xl p-6 sm:p-8 border flex flex-col justify-between group transition-all duration-300 shadow-2xl backdrop-blur-2xl ${
               isActive
-                ? "border-cyan-400/50 bg-gradient-to-b from-[#0d1b2e]/90 to-[#070e1a]/95 shadow-2xl"
-                : "border-cyan-500/20 bg-[#0a1220]/70"
+                ? "border-cyan-400/70 bg-[#080e1b] bg-gradient-to-b from-[#0c1629] via-[#080d19] to-[#04070f] shadow-[0_15px_50px_rgba(0,191,255,0.25)] ring-1 ring-cyan-400/40"
+                : "border-cyan-500/30 bg-[#070b16] opacity-80 hover:opacity-100"
             }`}
           >
             <div>
