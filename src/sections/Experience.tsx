@@ -39,24 +39,36 @@ const ExperienceSection = () => {
       decoration="left"
       disableScene
     >
-      <div className="space-y-8 text-left">
+      {/* Connected Neon Timeline Track */}
+      <div className="relative border-l-2 border-cyan-500/30 pl-6 sm:pl-10 space-y-10 text-left ml-2 sm:ml-4">
+        {/* Animated Glowing Laser Pulse along the timeline line */}
+        <div className="absolute left-[-2px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-cyan-400 via-sky-500 to-transparent shadow-[0_0_15px_rgba(0,255,255,0.8)]" />
+
         {experiences.map((exp, index) => (
           <motion.div
             key={exp.role}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="glossy-card rounded-3xl p-6 sm:p-10 border border-cyan-500/20 shadow-2xl relative"
+            transition={{ duration: 0.6, delay: index * 0.15 }}
+            className="glossy-card rounded-3xl p-6 sm:p-10 border border-cyan-500/30 shadow-2xl relative group"
           >
+            {/* Glowing Neon Timeline Node Dot */}
+            <div className="absolute -left-[31px] sm:-left-[47px] top-8 flex items-center justify-center">
+              <span className="relative flex h-5 w-5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-5 w-5 bg-gradient-to-tr from-cyan-400 to-sky-300 border-2 border-[#070e1a] shadow-[0_0_15px_rgba(0,255,255,0.9)]" />
+              </span>
+            </div>
+
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-cyan-500/20 mb-6 gap-4">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shadow-inner">
+                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shadow-inner group-hover:scale-110 transition-transform">
                   <Briefcase className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-extrabold text-white">
+                  <h3 className="text-xl font-extrabold text-white group-hover:text-cyan-300 transition-colors">
                     {exp.role}
                   </h3>
                   <div className="flex items-center space-x-2 text-cyan-300 text-sm font-medium mt-1">
@@ -66,7 +78,7 @@ const ExperienceSection = () => {
                 </div>
               </div>
 
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glossy-pill text-xs font-mono text-cyan-300 border border-cyan-500/30 self-start sm:self-auto">
+              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glossy-pill text-xs font-mono text-cyan-300 border border-cyan-500/30 self-start sm:self-auto shadow-md">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{exp.period}</span>
               </div>

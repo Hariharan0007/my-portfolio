@@ -2,6 +2,7 @@ import { motion, MotionValue } from "framer-motion";
 import { HeroScene } from "../motions/Hero";
 import TypingEffect from "../components/TypingEffect";
 import SkillIcons from "../components/SkillIcons";
+import ResumeModal from "../components/ResumeModal";
 import { useState, useEffect } from "react";
 import { Rocket, Mail, ChevronDown, Sparkles, Terminal, Code2, Cpu, FileText, ArrowRight } from "lucide-react";
 import heroImage from "../assets/hero.png";
@@ -15,6 +16,7 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
   const [showName, setShowName] = useState(false);
   const [showTitle, setShowTitle] = useState(false);
   const [showActions, setShowActions] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -34,6 +36,12 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
         backgroundColor: "transparent",
       }}
     >
+      {/* Resume Quick Peek Modal */}
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+      />
+
       {/* Dynamic Background Glowing Orbs */}
       <div className="glow-orb-cyan w-[650px] h-[650px] -top-40 -left-40 opacity-35 blur-3xl pointer-events-none" />
       <div className="glow-orb-purple w-[550px] h-[550px] -bottom-30 -right-30 opacity-30 blur-3xl pointer-events-none" />
@@ -135,7 +143,7 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
             initial={{ opacity: 0, y: 20 }}
             animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap items-center gap-4 pt-2"
+            className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2"
           >
             <button
               onClick={() => onNavigate && onNavigate("projects")}
@@ -147,8 +155,16 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
             </button>
 
             <button
+              onClick={() => setIsResumeOpen(true)}
+              className="glossy-button-secondary px-6 py-3.5 rounded-2xl font-semibold text-cyan-300 hover:text-white flex items-center space-x-2 text-sm sm:text-base shadow-md border border-cyan-500/30"
+            >
+              <FileText className="w-5 h-5 text-cyan-400" />
+              <span>Resume</span>
+            </button>
+
+            <button
               onClick={() => onNavigate && onNavigate("contact")}
-              className="glossy-button-secondary px-7 py-3.5 rounded-2xl font-semibold text-cyan-200 hover:text-white flex items-center space-x-2.5 text-sm sm:text-base"
+              className="px-6 py-3.5 rounded-2xl font-semibold text-gray-300 hover:text-white flex items-center space-x-2 text-sm sm:text-base transition-colors"
             >
               <Mail className="w-5 h-5 text-cyan-400" />
               <span>Contact Me</span>

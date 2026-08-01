@@ -1,14 +1,16 @@
 import { useState } from "react";
 import Section from "./Main";
 import PerspectiveCarousel from "../components/PerspectiveCarousel";
-import { FolderGit2, ExternalLink, Sparkles, Layers, Zap } from "lucide-react";
+import ProjectModal, { ProjectData } from "../components/ProjectModal";
+import { FolderGit2, ExternalLink, Sparkles, Layers, Zap, Info } from "lucide-react";
 
 const ProjectSection = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
 
   const categories = ["All", "Full-Stack", "3D & Web", "AI & Realtime"];
 
-  const projects = [
+  const projects: ProjectData[] = [
     {
       title: "E-Commerce Platform",
       category: "Full-Stack",
@@ -19,6 +21,12 @@ const ProjectSection = () => {
       metric: "⚡ 99/100 Lighthouse",
       github: "https://github.com/Hariharan0007",
       demo: "https://example.com",
+      highlights: [
+        "Stripe payment gateway integration with webhooks",
+        "JWT multi-tenant role-based access control (RBAC)",
+        "Automated MongoDB database indexing & query caching",
+        "99/100 Lighthouse web performance score",
+      ],
     },
     {
       title: "3D Cyberpunk Portfolio Website",
@@ -30,6 +38,12 @@ const ProjectSection = () => {
       metric: "🔥 60 FPS 3D Engine",
       github: "https://github.com/Hariharan0007",
       demo: "https://example.com",
+      highlights: [
+        "Multi-shell R3F geometric canvas rendering engine",
+        "3D Oval Elliptical Orbital Carousel physics deck",
+        "Theme Engine supporting Stealth Black persistent mode",
+        "Responsive WebGL viewport optimization for mobile",
+      ],
     },
     {
       title: "Real-Time Collaboration Platform",
@@ -41,6 +55,12 @@ const ProjectSection = () => {
       metric: "⚡ < 20ms Latency",
       github: "https://github.com/Hariharan0007",
       demo: "https://example.com",
+      highlights: [
+        "WebRTC peer-to-peer audio and video streaming",
+        "Redis Pub/Sub adapter for distributed socket rooms",
+        "Sub-20ms instant messaging latency over WebSockets",
+        "End-to-end active participant status broadcasting",
+      ],
     },
     {
       title: "AI Analytics Dashboard",
@@ -52,6 +72,12 @@ const ProjectSection = () => {
       metric: "📊 Realtime Analytics",
       github: "https://github.com/Hariharan0007",
       demo: "https://example.com",
+      highlights: [
+        "FastAPI async backend for machine learning inference",
+        "Live chart streaming widgets with Recharts",
+        "Customizable user analytics dashboard layouts",
+        "PostgreSQL time-series query optimization",
+      ],
     },
   ];
 
@@ -69,6 +95,12 @@ const ProjectSection = () => {
       disableScene
       fullWidth={true}
     >
+      {/* Project Modal */}
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+
       {/* Category Filter Tabs */}
       <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
         {categories.map((cat) => (
@@ -113,6 +145,13 @@ const ProjectSection = () => {
                 </div>
 
                 <div className="flex items-center space-x-2">
+                  <button
+                    onClick={() => setSelectedProject(project)}
+                    className="p-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 hover:text-white hover:bg-cyan-500/30 transition-all flex items-center space-x-1"
+                    title="Deep Dive Details"
+                  >
+                    <Info className="w-4 h-4" />
+                  </button>
                   <a
                     href={project.github}
                     target="_blank"
@@ -136,7 +175,10 @@ const ProjectSection = () => {
 
               {/* Title & Performance Metric Badge */}
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-cyan-300 transition-colors">
+                <h3
+                  onClick={() => setSelectedProject(project)}
+                  className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-cyan-300 transition-colors cursor-pointer"
+                >
                   {project.title}
                 </h3>
               </div>
