@@ -69,16 +69,16 @@ const SkillIcon = ({
         className={`
           ${responsiveSize.size} 
           flex items-center justify-center
-          bg-gradient-to-br from-cyan-500/10 to-blue-500/10
-          backdrop-blur-sm
-          border border-cyan-400/20
-          rounded-lg
+          bg-gradient-to-br from-cyan-500/10 via-[#070e1a]/40 to-blue-500/10
+          backdrop-blur-md
+          border border-cyan-400/25
+          rounded-full
           shadow-lg
-          transition-all duration-300
-          group-hover:shadow-cyan-500/25
-          group-hover:border-cyan-400/40
-          group-hover:bg-gradient-to-br group-hover:from-cyan-500/20 group-hover:to-blue-500/20
-          opacity-70
+          transition-all duration-500
+          group-hover:shadow-[0_0_25px_rgba(0,255,255,0.5)]
+          group-hover:border-cyan-400/80
+          group-hover:bg-cyan-500/20
+          opacity-50
           group-hover:opacity-100
         `}
       >
