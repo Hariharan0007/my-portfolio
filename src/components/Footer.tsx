@@ -138,8 +138,8 @@ const Footer = ({ onNavigate }: FooterProps) => {
             </div>
           </div>
 
-          {/* System Status Card */}
-          <div className="glossy-card rounded-2xl p-6 border border-cyan-500/25 space-y-3 flex flex-col justify-between shadow-xl">
+          {/* System Status & Cyber Terminal CLI Card */}
+          <div className="glossy-card rounded-2xl p-6 border border-cyan-500/30 space-y-4 flex flex-col justify-between shadow-xl">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider flex items-center space-x-1.5">
@@ -152,27 +152,27 @@ const Footer = ({ onNavigate }: FooterProps) => {
                 </span>
               </div>
 
-              <div className="space-y-1.5 text-xs text-gray-300 font-mono">
-                <p className="flex items-center justify-between text-gray-400">
-                  <span>Location:</span>
-                  <span className="text-white">Chennai, TN, India</span>
+              {/* Cyber CLI Terminal Output Box */}
+              <div className="p-3.5 rounded-xl bg-black/70 border border-cyan-500/30 font-mono text-xs space-y-1.5 text-cyan-300 shadow-inner">
+                <p className="text-gray-400 text-[11px]">
+                  <span className="text-cyan-400">$</span> hariharan --status
                 </p>
-                <p className="flex items-center justify-between text-gray-400">
-                  <span>Local Time:</span>
-                  <span className="text-cyan-300 font-bold flex items-center space-x-1">
+                <p className="text-emerald-400">✓ System operational. Latency: 12ms</p>
+                <p className="text-cyan-200">
+                  <span className="text-gray-500">Location:</span> Tiruppur, TN, IN 🇮🇳
+                </p>
+                <p className="text-cyan-300 font-bold flex items-center justify-between pt-1 border-t border-cyan-500/20">
+                  <span className="text-gray-400 text-[10px]">IST TIME:</span>
+                  <span className="flex items-center space-x-1 text-cyan-300">
                     <Clock className="w-3 h-3 text-cyan-400" />
                     <span>{time || "10:00:00 PM IST"}</span>
                   </span>
                 </p>
-                <p className="flex items-center justify-between text-gray-400">
-                  <span>Ping Latency:</span>
-                  <span className="text-emerald-400">12ms</span>
-                </p>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-cyan-500/20 text-[11px] text-cyan-400/80 font-mono flex items-center justify-between">
-              <span>Ready for worldwide opportunities</span>
+            <div className="pt-2 text-[11px] text-cyan-400/90 font-mono flex items-center justify-between">
+              <span>Ready for worldwide roles & contracts</span>
             </div>
           </div>
         </div>

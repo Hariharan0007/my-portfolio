@@ -1,9 +1,13 @@
+import { useState } from "react";
 import Section from "./Main";
 import PerspectiveCarousel from "../components/PerspectiveCarousel";
-import { ShieldCheck, Award, CheckCircle2 } from "lucide-react";
+import CertificateModal, { CertificateData } from "../components/CertificateModal";
+import { ShieldCheck, Award, CheckCircle2, Info } from "lucide-react";
 
 const CertificateSection = () => {
-  const certificates = [
+  const [selectedCert, setSelectedCert] = useState<CertificateData | null>(null);
+
+  const certificates: CertificateData[] = [
     {
       title: "Advanced React Development",
       issuer: "Meta (Facebook)",
@@ -69,8 +73,15 @@ const CertificateSection = () => {
       disableScene
       fullWidth={true}
     >
+      {/* Certificate Modal */}
+      <CertificateModal
+        cert={selectedCert}
+        onClose={() => setSelectedCert(null)}
+      />
+
       <PerspectiveCarousel
         items={certificates}
+        isPausedOverride={!!selectedCert}
         keyExtractor={(cert) => cert.title}
         renderItem={(cert, isActive) => (
           <div
@@ -88,7 +99,10 @@ const CertificateSection = () => {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                    <h3
+                      onClick={() => setSelectedCert(cert)}
+                      className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors cursor-pointer"
+                    >
                       {cert.title}
                     </h3>
                     <div className="flex items-center space-x-2 text-xs font-mono text-cyan-400">
@@ -98,9 +112,18 @@ const CertificateSection = () => {
                   </div>
                 </div>
 
-                <span className="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
-                  {cert.date}
-                </span>
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={() => setSelectedCert(cert)}
+                    className="p-1.5 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 hover:text-white transition-all"
+                    title="View Credential Details"
+                  >
+                    <Info className="w-4 h-4" />
+                  </button>
+                  <span className="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+                    {cert.date}
+                  </span>
+                </div>
               </div>
 
               {/* Description */}

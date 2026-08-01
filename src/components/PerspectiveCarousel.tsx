@@ -7,6 +7,7 @@ interface PerspectiveCarouselProps<T> {
   renderItem: (item: T, isActive: boolean, index: number) => React.ReactNode;
   keyExtractor: (item: T, index: number) => string;
   autoPlayInterval?: number;
+  isPausedOverride?: boolean;
 }
 
 export function PerspectiveCarousel<T>({
@@ -14,6 +15,7 @@ export function PerspectiveCarousel<T>({
   renderItem,
   keyExtractor,
   autoPlayInterval = 4000,
+  isPausedOverride = false,
 }: PerspectiveCarouselProps<T>) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"3d" | "grid">("3d");
@@ -31,9 +33,9 @@ export function PerspectiveCarousel<T>({
     setActiveIndex((prev) => (prev === totalItems - 1 ? 0 : prev + 1));
   };
 
-  // Auto-slide effect
+  // Auto-slide effect (disables completely when isPausedOverride is true)
   useEffect(() => {
-    if (!isAutoPlayEnabled || isPaused || viewMode !== "3d" || totalItems <= 1) return;
+    if (!isAutoPlayEnabled || isPaused || isPausedOverride || viewMode !== "3d" || totalItems <= 1) return;
 
     autoPlayTimerRef.current = setInterval(() => {
       handleNext();
@@ -42,7 +44,7 @@ export function PerspectiveCarousel<T>({
     return () => {
       if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
     };
-  }, [activeIndex, isPaused, isAutoPlayEnabled, viewMode, totalItems, autoPlayInterval]);
+  }, [activeIndex, isPaused, isPausedOverride, isAutoPlayEnabled, viewMode, totalItems, autoPlayInterval]);
 
   return (
     <div className="w-full space-y-4">

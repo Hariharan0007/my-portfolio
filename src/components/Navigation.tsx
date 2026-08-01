@@ -113,7 +113,7 @@ const Navigation = ({ onNavigate }: NavigationProps) => {
         </button>
 
         {/* Center Desktop Navigation Pill Bar */}
-        <nav className="hidden lg:flex items-center space-x-1 px-3 py-1.5 rounded-full glossy-card border border-cyan-500/30 shadow-2xl shadow-cyan-500/10">
+        <nav className="hidden lg:flex items-center space-x-1 px-3 py-1.5 rounded-full glossy-card border border-cyan-500/30 shadow-2xl shadow-cyan-500/10 relative">
           {menuItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -122,11 +122,18 @@ const Navigation = ({ onNavigate }: NavigationProps) => {
                 onClick={() => handleNavigate(item.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 relative ${
                   isActive
-                    ? "text-white bg-cyan-500/25 border border-cyan-400/40 shadow-lg shadow-cyan-500/20"
+                    ? "text-white font-bold"
                     : "text-gray-300 hover:text-cyan-300 hover:bg-cyan-500/10"
                 }`}
               >
-                {item.label}
+                {isActive && (
+                  <motion.div
+                    layoutId="activePill"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/30 via-sky-500/25 to-cyan-500/30 border border-cyan-400/50 shadow-[0_0_15px_rgba(0,191,255,0.4)]"
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
               </button>
             );
           })}

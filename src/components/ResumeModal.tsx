@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, FileText, ExternalLink, ShieldCheck, CheckCircle2 } from "lucide-react";
 
@@ -10,14 +11,17 @@ interface ResumeModalProps {
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+      <div
+        className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl"
+        onClick={onClose}
+      >
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-3xl glossy-card border border-cyan-400/50 shadow-[0_0_50px_rgba(0,191,255,0.3)] p-6 sm:p-8 space-y-6 text-left"
+          className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-3xl glossy-card border border-cyan-400/50 shadow-[0_0_80px_rgba(0,191,255,0.4)] p-6 sm:p-8 space-y-6 text-left z-[100000]"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
@@ -107,7 +111,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
 

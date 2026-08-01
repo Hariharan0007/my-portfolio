@@ -121,6 +121,7 @@ const ProjectSection = () => {
       {/* 3D Coverflow Carousel Container */}
       <PerspectiveCarousel
         items={filteredProjects}
+        isPausedOverride={!!selectedProject}
         keyExtractor={(project) => project.title}
         renderItem={(project, isActive) => (
           <div
