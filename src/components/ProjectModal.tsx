@@ -105,6 +105,39 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </ul>
           </div>
 
+          {/* Senior System Architecture Topology Flow */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-cyan-400 flex items-center space-x-1">
+              <Cpu className="w-4 h-4" />
+              <span>System Topology Flow</span>
+            </h4>
+
+            <div className="p-4 rounded-2xl bg-[#050a14] border border-cyan-500/30 font-mono text-xs text-cyan-300 shadow-inner space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-center">
+                <div className="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-white font-bold text-[11px]">
+                  📱 Client Viewport
+                </div>
+                <span className="text-cyan-400 font-bold">➔</span>
+                <div className="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-white font-bold text-[11px]">
+                  ⚡ API Gateway
+                </div>
+                <span className="text-cyan-400 font-bold">➔</span>
+                <div className="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-white font-bold text-[11px]">
+                  🚀 Redis Pub/Sub
+                </div>
+                <span className="text-cyan-400 font-bold">➔</span>
+                <div className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold text-[11px]">
+                  🗄️ PostgreSQL
+                </div>
+              </div>
+
+              <div className="text-[10px] text-gray-400 border-t border-cyan-500/20 pt-2 flex items-center justify-between">
+                <span>Sub-millisecond pub/sub routing</span>
+                <span className="text-emerald-400 font-bold">✓ SSL Encrypted</span>
+              </div>
+            </div>
+          </div>
+
           {/* Tech Stack Pills */}
           <div className="space-y-2 pt-2">
             <h4 className="text-xs font-mono uppercase tracking-wider text-cyan-400">

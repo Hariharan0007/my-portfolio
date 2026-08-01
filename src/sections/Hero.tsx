@@ -113,28 +113,28 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
             Engineering scalable web applications, modern cloud backends, and interactive digital products with precision, clean architecture, and modern UX standards.
           </motion.p>
 
-          {/* Metric Stats Bar */}
+          {/* Senior Engineering Impact Metrics Bar */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={showActions ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="grid grid-cols-4 gap-2 sm:gap-4 p-4 rounded-2xl glossy-card border border-cyan-500/25 max-w-xl shadow-2xl"
+            className="grid grid-cols-4 gap-2 sm:gap-4 p-4 rounded-2xl glossy-card border border-cyan-400/40 max-w-xl shadow-[0_0_25px_rgba(0,191,255,0.15)] bg-[#070d1a]/90 backdrop-blur-xl"
           >
             <div className="text-center">
-              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">3+</span>
-              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/80 uppercase">Years Exp</span>
+              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">3+ Yrs</span>
+              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/90 uppercase font-semibold">Engineering</span>
             </div>
-            <div className="text-center border-l border-cyan-500/20">
+            <div className="text-center border-l border-cyan-500/25">
               <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">20+</span>
-              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/80 uppercase">Projects</span>
+              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/90 uppercase font-semibold">Shipped Apps</span>
             </div>
-            <div className="text-center border-l border-cyan-500/20">
-              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">15+</span>
-              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/80 uppercase">Tech Stack</span>
+            <div className="text-center border-l border-cyan-500/25">
+              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">&lt;20ms</span>
+              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/90 uppercase font-semibold">API Latency</span>
             </div>
-            <div className="text-center border-l border-cyan-500/20">
-              <span className="text-xl sm:text-3xl font-extrabold text-white text-gradient-cyan block">100%</span>
-              <span className="text-[10px] sm:text-xs font-mono text-cyan-300/80 uppercase">Quality</span>
+            <div className="text-center border-l border-cyan-500/25">
+              <span className="text-xl sm:text-3xl font-extrabold text-emerald-400 block">99.9%</span>
+              <span className="text-[10px] sm:text-xs font-mono text-emerald-300/90 uppercase font-semibold">App Uptime</span>
             </div>
           </motion.div>
 

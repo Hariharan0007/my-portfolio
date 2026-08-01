@@ -207,7 +207,7 @@ const SkillSection = () => {
             className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 px-2"
           >
             {filteredSkills.map((skill: Skill, index: number) => {
-              const proficiency = 85 + ((index * 3) % 13);
+              const proficiency = 88 + ((index * 3) % 10);
               return (
                 <motion.div
                   layout
@@ -216,28 +216,28 @@ const SkillSection = () => {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3, delay: index * 0.03 }}
                   key={skill.name}
-                  className="glossy-card glossy-card-hover rounded-2xl p-5 border border-cyan-500/20 flex flex-col items-center justify-between gap-3 text-center group cursor-pointer"
+                  className="rounded-2xl p-5 border border-cyan-500/30 bg-[#070c18] bg-gradient-to-b from-[#0c1629] via-[#080d19] to-[#04070f] flex flex-col items-center justify-between gap-3 text-center group cursor-pointer shadow-xl hover:shadow-[0_10px_30px_rgba(0,191,255,0.25)] hover:border-cyan-400/60 transition-all duration-300"
                 >
                   <div className="flex flex-col items-center gap-2">
-                    <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-400/20 group-hover:scale-110 group-hover:bg-cyan-500/20 transition-all">
+                    <div className="p-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 group-hover:scale-110 group-hover:bg-cyan-500/25 transition-all text-cyan-300 shadow-inner">
                       {skill.icon}
                     </div>
-                    <span className="text-sm font-semibold text-gray-200 group-hover:text-cyan-300 transition-colors">
+                    <span className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
                       {skill.name}
                     </span>
-                    <span className="text-[10px] font-mono text-cyan-400/70 bg-cyan-500/10 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-mono text-cyan-300 bg-cyan-500/15 px-2 py-0.5 rounded-full border border-cyan-500/20">
                       {getCategory(skill.name)}
                     </span>
                   </div>
 
-                  <div className="w-full space-y-1 pt-2 border-t border-cyan-500/15">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-cyan-300/80">
+                  <div className="w-full space-y-1 pt-2 border-t border-cyan-500/20">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-cyan-300">
                       <span>Proficiency</span>
-                      <span className="font-bold">{proficiency}%</span>
+                      <span className="font-bold text-white">{proficiency}%</span>
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-cyan-500/20 overflow-hidden p-0.5 border border-cyan-500/30">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 shadow-[0_0_8px_rgba(0,255,255,0.6)] transition-all duration-700"
+                        className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_8px_rgba(0,255,255,0.6)] transition-all duration-700"
                         style={{ width: `${proficiency}%` }}
                       />
                     </div>

@@ -28,6 +28,11 @@ interface FooterProps {
 
 const Footer = ({ onNavigate }: FooterProps) => {
   const [time, setTime] = useState<string>("");
+  const [terminalInput, setTerminalInput] = useState<string>("");
+  const [terminalLogs, setTerminalLogs] = useState<string[]>([
+    "✓ System operational. Latency: 12ms",
+    "Type 'help' for available CLI commands.",
+  ]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -46,6 +51,36 @@ const Footer = ({ onNavigate }: FooterProps) => {
     const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);
   }, []);
+
+  const handleCommandSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cmd = terminalInput.trim().toLowerCase();
+    if (!cmd) return;
+
+    let response = "";
+    if (cmd === "help") {
+      response = "Commands: skills, projects, contact, status, clear";
+    } else if (cmd === "skills") {
+      response = "Stack: React, Next.js, TypeScript, Node.js, Python, AWS, Docker";
+    } else if (cmd === "projects") {
+      response = "Featured: E-Commerce Platform, 3D Cyberpunk Portfolio, Real-Time Workspace";
+      if (onNavigate) onNavigate("projects");
+    } else if (cmd === "contact") {
+      response = "Email: hariharanp@myyahoo.com • India 🇮🇳";
+      if (onNavigate) onNavigate("contact");
+    } else if (cmd === "status") {
+      response = "Status: Available for Full-Stack & Engineering Roles";
+    } else if (cmd === "clear") {
+      setTerminalLogs([]);
+      setTerminalInput("");
+      return;
+    } else {
+      response = `Command not recognized: '${cmd}'. Type 'help'`;
+    }
+
+    setTerminalLogs((prev) => [...prev.slice(-3), `$ ${cmd}`, response]);
+    setTerminalInput("");
+  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -153,26 +188,42 @@ const Footer = ({ onNavigate }: FooterProps) => {
               </div>
 
               {/* Cyber CLI Terminal Output Box */}
-              <div className="p-3.5 rounded-xl bg-black/70 border border-cyan-500/30 font-mono text-xs space-y-1.5 text-cyan-300 shadow-inner">
-                <p className="text-gray-400 text-[11px]">
-                  <span className="text-cyan-400">$</span> hariharan --status
-                </p>
-                <p className="text-emerald-400">✓ System operational. Latency: 12ms</p>
-                <p className="text-cyan-200">
-                  <span className="text-gray-500">Location:</span> Tiruppur, TN, IN 🇮🇳
-                </p>
-                <p className="text-cyan-300 font-bold flex items-center justify-between pt-1 border-t border-cyan-500/20">
-                  <span className="text-gray-400 text-[10px]">IST TIME:</span>
-                  <span className="flex items-center space-x-1 text-cyan-300">
-                    <Clock className="w-3 h-3 text-cyan-400" />
-                    <span>{time || "10:00:00 PM IST"}</span>
-                  </span>
-                </p>
+              <div className="p-3.5 rounded-xl bg-black/80 border border-cyan-500/30 font-mono text-xs space-y-1.5 text-cyan-300 shadow-inner">
+                {terminalLogs.map((log, idx) => (
+                  <p
+                    key={idx}
+                    className={
+                      log.startsWith("$")
+                        ? "text-gray-400 font-bold"
+                        : log.startsWith("✓")
+                        ? "text-emerald-400 font-bold"
+                        : "text-cyan-200"
+                    }
+                  >
+                    {log}
+                  </p>
+                ))}
+
+                {/* Interactive CLI Prompt */}
+                <form onSubmit={handleCommandSubmit} className="flex items-center space-x-1.5 pt-1 border-t border-cyan-500/20">
+                  <span className="text-cyan-400 font-bold">$</span>
+                  <input
+                    type="text"
+                    value={terminalInput}
+                    onChange={(e) => setTerminalInput(e.target.value)}
+                    placeholder="type 'help'..."
+                    className="w-full bg-transparent text-cyan-300 placeholder-gray-500 focus:outline-none text-xs font-mono"
+                  />
+                </form>
               </div>
             </div>
 
             <div className="pt-2 text-[11px] text-cyan-400/90 font-mono flex items-center justify-between">
-              <span>Ready for worldwide roles & contracts</span>
+              <span>Location: Tiruppur, TN, India 🇮🇳</span>
+              <span className="flex items-center space-x-1 text-cyan-300 font-bold">
+                <Clock className="w-3 h-3 text-cyan-400 inline" />
+                <span>{time || "10:00:00 PM IST"}</span>
+              </span>
             </div>
           </div>
         </div>
