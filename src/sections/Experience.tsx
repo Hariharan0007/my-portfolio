@@ -1,32 +1,65 @@
 import { motion } from "framer-motion";
 import Section from "./Main";
-import { Briefcase, Calendar, Building2, CheckCircle2, Sparkles } from "lucide-react";
+import {
+  Briefcase,
+  Calendar,
+  Building2,
+  CheckCircle2,
+  Sparkles,
+} from "lucide-react";
 
 const ExperienceSection = () => {
   const experiences = [
     {
-      role: "Full Stack Developer",
-      company: "5C Network",
-      period: "2023 - Present",
+      role: "Full Stack Software Developer",
+      company: "Prodoc AI",
+      period: "Oct 2025 - Present",
       description:
-        "Leading the development of innovative web applications and mentoring junior developers. Spearheaded the migration of legacy systems to modern React, NestJS, and Node.js microservice architecture.",
+        "Architecting AI-driven document intelligence solutions and reactive web applications. Spearheading modern full-stack development, API optimizations, and high-concurrency cloud workflows.",
       achievements: [
-        "Proficient in building responsive front-end interfaces with React.js, Next.js, and Vite.js.",
-        "Experienced in developing high-performance back-end systems using Node.js, NestJS, and Express.",
-        "Skilled in managing relational (PostgreSQL) and non-relational databases (MongoDB, Redis).",
-        "Expertise in RESTful API development, integration, and performance tuning.",
-        "Collaborative team player in Agile/Scrum environments ensuring quality software delivery.",
-        "Improved application overall throughput & rendering performance by 40% through code optimization.",
+        "Developing AI-powered document processing workflows & interactive real-time interfaces using React, Next.js, and TypeScript.",
+        "Engineering high-performance backend microservices with Node.js, Express, and Python frameworks.",
+        "Designing scalable database schema models & caching strategies with PostgreSQL, Redis, and MongoDB.",
+        "Optimizing frontend rendering pipelines and sub-millisecond API response latency across core modules.",
+        "Collaborating on cloud containerization, automated CI/CD deployments, and production reliability.",
       ],
       tech: [
         "React",
-        "Node.js",
+        "Next.js",
         "TypeScript",
-        "AWS",
+        "Node.js",
+        "Python",
         "Docker",
         "MongoDB",
         "PostgreSQL",
         "Redis",
+        "AWS",
+        "AZURE",
+      ],
+    },
+    {
+      role: "FullStack Software Developer",
+      company: "5C Network",
+      period: "Oct 2023 - Oct 2025",
+      description:
+        "Built scalable web & mobile platforms, optimized core APIs, and modernized legacy architectures. Achieved 100% production uptime with zero rollback incidents.",
+      achievements: [
+        "Optimized and secured REST APIs with authentication and refactoring, improving system response times by 35% and reducing error rates by 40%.",
+        "Built and deployed real-time dashboards (web + mobile) using React, Firestore, Docker, Apache2, and SSL/HTTPS with 100% production uptime.",
+        "Developed React Native mobile apps with MoEngage push notifications, boosting user engagement by 25%.",
+        "Migrated legacy codebases to modern frameworks, reducing technical debt and maintenance effort by 20%.",
+        "Conducted Root Cause Analysis (RCA) for production incidents and collaborated with product managers to accelerate release cycles by 15%.",
+      ],
+      tech: [
+        "React",
+        "React Native",
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "Firestore",
+        "PostgreSQL",
+        "Docker",
+        "Apache2",
       ],
     },
   ];
@@ -132,4 +165,3 @@ const ExperienceSection = () => {
 };
 
 export default ExperienceSection;
-

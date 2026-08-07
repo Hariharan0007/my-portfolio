@@ -1,14 +1,24 @@
 import React from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Download, FileText, ExternalLink, ShieldCheck, CheckCircle2 } from "lucide-react";
+import {
+  X,
+  Download,
+  FileText,
+  ExternalLink,
+  ShieldCheck,
+  CheckCircle2,
+} from "lucide-react";
 
 interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+export const ResumeModal: React.FC<ResumeModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
   if (!isOpen) return null;
 
   return createPortal(
@@ -42,7 +52,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 Hariharan P — Software Engineering Resume
               </h2>
               <p className="text-xs font-mono text-cyan-300">
-                Full-Stack Developer • React, Node.js, TypeScript & Cloud Architecture
+                Full-Stack Developer • React, Node.js, TypeScript & Cloud
+                Architecture
               </p>
             </div>
           </div>
@@ -56,19 +67,27 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-200 flex items-start space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span>3+ Years Full-Stack Software Engineering Experience</span>
+                <span>
+                  Full Stack Developer @ Prodoc AI (Oct 2025 - Present)
+                </span>
               </div>
               <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-200 flex items-start space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span>B.E. Computer Science & Engineering (First Class Honors)</span>
+                <span>
+                  Former FullStack Developer @ 5C Network (2023 - 2025)
+                </span>
               </div>
               <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-200 flex items-start space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span>Expertise in React, Node.js, NestJS, TypeScript, AWS, Docker</span>
+                <span>
+                  B.E. Computer Science & Engineering (Nov 2020 - Nov 2024)
+                </span>
               </div>
               <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-200 flex items-start space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span>Proven track record optimizing app throughput by 40%</span>
+                <span>
+                  Proven 35% API latency reduction & 0% rollback incidents
+                </span>
               </div>
             </div>
           </div>
@@ -83,7 +102,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 Official Curriculum Vitae
               </h3>
               <p className="text-gray-400 text-xs font-light max-w-md mx-auto">
-                Includes full career timeline, project technical specifications, education details, and verified technical credentials.
+                Includes full career timeline, project technical specifications,
+                education details, and verified technical credentials.
               </p>
             </div>
           </div>
@@ -112,7 +132,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         </motion.div>
       </div>
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 };
 

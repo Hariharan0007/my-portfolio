@@ -7,27 +7,28 @@ const COMMANDS = {
     cmd: "hariharan --whoami",
     output: [
       "> Name: Hariharan P",
-      "> Role: Full Stack Developer & Software Engineer",
-      "> Location: Chennai, Tamil Nadu, India",
-      "> Education: B.E in Electronics & Communication Engineering",
-      "> Current Focus: High-performance web apps, scalable APIs, and 3D web experiences.",
+      "> Role: Full Stack Software Developer",
+      "> Location: Tiruppur, Tamil Nadu, India",
+      "> Education: B.E in Computer Science & Engineering",
+      "> Current Focus: AI-driven web apps, scalable microservices, and reactive UI architectures.",
     ],
   },
   stack: {
     cmd: "hariharan --stack",
     output: [
       "> Core Languages: TypeScript, JavaScript, Python, HTML5, CSS3",
-      "> Frontend Frameworks: React, Next.js, Redux, Zustand, Tailwind CSS, Three.js",
-      "> Backend Stack: Node.js, Express, FastAPI, Django, PostgreSQL, MongoDB, Redis",
-      "> DevOps & Tools: Docker, Git, Linux CLI, Nginx, AWS, Vercel",
+      "> Frontend Frameworks: React, Next.js, Redux, Tailwind CSS, React Native",
+      "> Backend Stack: Node.js, Express, NestJS, FastAPI, PostgreSQL, MongoDB, Redis",
+      "> DevOps & Tools: Docker, Docker Compose, Git, Apache2, Nginx, AWS, GCP",
     ],
   },
   experience: {
     cmd: "hariharan --work",
     output: [
-      "> Current Company: 5C Network",
-      "> Designation: Full Stack Developer",
-      "> Key Impact: Scaled high-concurrency web portals, reduced latency by 35%, and engineered responsive UI systems.",
+      "> Current Company: Prodoc AI (Oct 2025 - Present)",
+      "> Previous Experience: 5C Network (Oct 2023 - Oct 2025)",
+      "> Designation: Full Stack Software Developer",
+      "> Key Impact: AI document intelligence, 35% API latency reduction, zero-rollback production record.",
     ],
   },
   contact: {
@@ -112,7 +113,9 @@ const CyberpunkTerminal = () => {
                 : "glossy-pill text-gray-400 hover:text-cyan-300"
             }`}
           >
-            <Play className={`w-3 h-3 ${activeTab === tab ? "text-cyan-300" : "text-gray-500"}`} />
+            <Play
+              className={`w-3 h-3 ${activeTab === tab ? "text-cyan-300" : "text-gray-500"}`}
+            />
             <span>{COMMANDS[tab].cmd.replace("hariharan --", "")}</span>
           </button>
         ))}
@@ -137,7 +140,9 @@ const CyberpunkTerminal = () => {
 
         <div className="flex items-center space-x-2 pt-2 text-cyan-400/80">
           <Sparkles className="w-3.5 h-3.5 animate-pulse text-cyan-300" />
-          <span className="text-xs text-gray-400">Ready for next command...</span>
+          <span className="text-xs text-gray-400">
+            Ready for next command...
+          </span>
           <span className="w-2 h-4 bg-cyan-400 animate-ping inline-block" />
         </div>
       </div>
