@@ -94,7 +94,7 @@ const HeroSection = ({ opacity, onNavigate }: HeroSectionProps) => {
               <div className="text-lg sm:text-2xl font-semibold text-cyan-200 tracking-wide font-mono flex items-center space-x-2">
                 <Terminal className="w-5 h-5 text-cyan-400 inline" />
                 <TypingEffect
-                  text="Full Stack Developer & Software Engineer"
+                  text="Full Stack Developer | Dev-Ops Engineer"
                   speed={50}
                   delay={0}
                   onComplete={() => setShowActions(true)}
