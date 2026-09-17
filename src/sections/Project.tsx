@@ -94,6 +94,7 @@ const ProjectSection = () => {
       decoration="right"
       disableScene
       fullWidth={true}
+      allowOverflow
     >
       {/* Project Modal */}
       <ProjectModal

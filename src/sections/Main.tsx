@@ -12,6 +12,7 @@ type SectionProps = {
   fullWidth?: boolean;
   disableScene?: boolean;
   subtitle?: string;
+  allowOverflow?: boolean;
 };
 
 const Section = ({
@@ -24,6 +25,7 @@ const Section = ({
   fullWidth = false,
   disableScene = false,
   subtitle,
+  allowOverflow = false,
 }: SectionProps) => {
   const { ref, inView } = useInView({
     threshold: 0.2,
@@ -73,7 +75,9 @@ const Section = ({
     <motion.section
       ref={ref}
       id={id}
-      className={`min-h-screen flex flex-col justify-center items-center py-20 px-4 md:px-8 relative ${bgColor} overflow-hidden w-full`}
+      className={`min-h-screen flex flex-col justify-center items-center py-20 px-4 md:px-8 relative ${bgColor} ${
+        allowOverflow ? "overflow-hidden lg:overflow-visible" : "overflow-hidden"
+      } w-full`}
     >
       {getDecorationOrbs()}
 

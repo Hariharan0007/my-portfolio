@@ -150,12 +150,13 @@ export function PerspectiveCarousel<T>({
               return (
                 <motion.div
                   key={keyExtractor(item, index)}
-                  className={`absolute top-0 w-full max-w-xl sm:max-w-2xl cursor-pointer px-2 ${
+                  className={`absolute top-0 w-full cursor-pointer px-2 ${
                     isBackSide ? "pointer-events-none" : ""
                   }`}
                   style={{
                     zIndex,
                     transformStyle: "preserve-3d",
+                    maxWidth: "min(42rem, 92vw)",
                   }}
                   animate={{
                     x: xPx,
