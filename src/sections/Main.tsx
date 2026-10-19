@@ -13,6 +13,7 @@ type SectionProps = {
   disableScene?: boolean;
   subtitle?: string;
   allowOverflow?: boolean;
+  quietHeading?: boolean;
 };
 
 const Section = ({
@@ -26,6 +27,7 @@ const Section = ({
   disableScene = false,
   subtitle,
   allowOverflow = false,
+  quietHeading = false,
 }: SectionProps) => {
   const { ref, inView } = useInView({
     threshold: 0.2,
@@ -104,9 +106,13 @@ const Section = ({
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-3">
-            <span className="text-gradient-cyan drop-shadow-[0_10px_20px_rgba(0,191,255,0.3)]">
-              {title}
-            </span>
+            {quietHeading ? (
+              <span>{title}</span>
+            ) : (
+              <span className="text-gradient-cyan drop-shadow-[0_10px_20px_rgba(0,191,255,0.3)]">
+                {title}
+              </span>
+            )}
           </h2>
 
           {subtitle && (

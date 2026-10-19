@@ -71,12 +71,10 @@ const ExperienceSection = () => {
       subtitle="My professional career journey and contributions in software engineering."
       decoration="left"
       disableScene
+      quietHeading
     >
-      {/* Connected Neon Timeline Track */}
-      <div className="relative border-l-2 border-cyan-500/30 pl-6 sm:pl-10 space-y-10 text-left ml-2 sm:ml-4">
-        {/* Animated Glowing Laser Pulse along the timeline line */}
-        <div className="absolute left-[-2px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-cyan-400 via-sky-500 to-transparent shadow-[0_0_15px_rgba(0,255,255,0.8)]" />
-
+      {/* Timeline Track */}
+      <div className="relative border-l-2 border-cyan-500/20 pl-6 sm:pl-10 space-y-10 text-left ml-2 sm:ml-4">
         {experiences.map((exp, index) => (
           <motion.div
             key={exp.role}
@@ -84,20 +82,17 @@ const ExperienceSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: index * 0.15 }}
-            className="glossy-card rounded-3xl p-6 sm:p-10 border border-cyan-500/30 shadow-2xl relative group"
+            className="rounded-3xl p-6 sm:p-10 bg-[#0a0f1a] border border-white/10 shadow-xl relative group"
           >
-            {/* Glowing Neon Timeline Node Dot */}
+            {/* Timeline Node Dot */}
             <div className="absolute -left-[31px] sm:-left-[47px] top-8 flex items-center justify-center">
-              <span className="relative flex h-5 w-5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-5 w-5 bg-gradient-to-tr from-cyan-400 to-sky-300 border-2 border-[#070e1a] shadow-[0_0_15px_rgba(0,255,255,0.9)]" />
-              </span>
+              <span className="relative inline-flex rounded-full h-5 w-5 bg-cyan-400/90 border-2 border-[#070e1a]" />
             </div>
 
             {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-cyan-500/20 mb-6 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/10 mb-6 gap-4">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shadow-inner group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition-transform">
                   <Briefcase className="w-6 h-6" />
                 </div>
                 <div>
@@ -111,7 +106,7 @@ const ExperienceSection = () => {
                 </div>
               </div>
 
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glossy-pill text-xs font-mono text-cyan-300 border border-cyan-500/30 self-start sm:self-auto shadow-md">
+              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 text-xs font-mono text-cyan-300 border border-white/10 self-start sm:self-auto">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{exp.period}</span>
               </div>
@@ -132,7 +127,7 @@ const ExperienceSection = () => {
                 {exp.achievements.map((achievement, achIndex) => (
                   <div
                     key={achIndex}
-                    className="p-3 rounded-xl glossy-pill border border-cyan-500/15 flex items-start space-x-3 text-xs text-gray-300"
+                    className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-start space-x-3 text-xs text-gray-300"
                   >
                     <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
                     <span className="leading-snug">{achievement}</span>
@@ -142,7 +137,7 @@ const ExperienceSection = () => {
             </div>
 
             {/* Technologies */}
-            <div className="pt-4 border-t border-cyan-500/20">
+            <div className="pt-4 border-t border-white/10">
               <span className="text-xs font-mono text-gray-400 uppercase tracking-wider block mb-3">
                 Technologies Used
               </span>
@@ -150,7 +145,7 @@ const ExperienceSection = () => {
                 {exp.tech.map((tech, techIndex) => (
                   <span
                     key={techIndex}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-400/30"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-mono text-cyan-300 bg-white/5 border border-white/10"
                   >
                     {tech}
                   </span>

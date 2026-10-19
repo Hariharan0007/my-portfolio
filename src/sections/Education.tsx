@@ -53,12 +53,10 @@ const EducationSection = () => {
       subtitle="Academic background and foundational engineering coursework."
       decoration="left"
       disableScene
+      quietHeading
     >
-      {/* Connected Neon Timeline Track */}
-      <div className="relative border-l-2 border-cyan-500/30 pl-6 sm:pl-10 space-y-10 text-left ml-2 sm:ml-4">
-        {/* Animated Glowing Laser Pulse along the timeline line */}
-        <div className="absolute left-[-2px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-cyan-400 via-sky-500 to-transparent shadow-[0_0_15px_rgba(0,255,255,0.8)]" />
-
+      {/* Timeline Track */}
+      <div className="relative border-l-2 border-cyan-500/20 pl-6 sm:pl-10 space-y-10 text-left ml-2 sm:ml-4">
         {educationList.map((edu, index) => (
           <motion.div
             key={edu.degree}
@@ -66,20 +64,17 @@ const EducationSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: index * 0.15 }}
-            className="glossy-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl relative group"
+            className="rounded-3xl p-6 sm:p-8 bg-[#0a0f1a] border border-white/10 shadow-xl relative group"
           >
-            {/* Glowing Neon Timeline Node Dot */}
+            {/* Timeline Node Dot */}
             <div className="absolute -left-[31px] sm:-left-[47px] top-8 flex items-center justify-center">
-              <span className="relative flex h-5 w-5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-5 w-5 bg-gradient-to-tr from-cyan-400 to-sky-300 border-2 border-[#070e1a] shadow-[0_0_15px_rgba(0,255,255,0.9)]" />
-              </span>
+              <span className="relative inline-flex rounded-full h-5 w-5 bg-cyan-400/90 border-2 border-[#070e1a]" />
             </div>
 
             {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-cyan-500/20 mb-6 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/10 mb-6 gap-4">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shadow-inner group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition-transform">
                   <GraduationCap className="w-6 h-6" />
                 </div>
                 <div>
@@ -95,7 +90,7 @@ const EducationSection = () => {
               </div>
 
               <div className="flex flex-col sm:items-end space-y-2">
-                <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glossy-pill text-xs font-mono text-cyan-300 border border-cyan-500/30">
+                <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 text-xs font-mono text-cyan-300 border border-white/10">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{edu.period}</span>
                 </div>
@@ -132,7 +127,7 @@ const EducationSection = () => {
                   {edu.relevantCourses.map((course, cIdx) => (
                     <span
                       key={cIdx}
-                      className="px-3 py-1 rounded-full text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-400/30"
+                      className="px-3 py-1 rounded-full text-xs font-mono text-cyan-300 bg-white/5 border border-white/10"
                     >
                       {course}
                     </span>

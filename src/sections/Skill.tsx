@@ -207,7 +207,6 @@ const SkillSection = () => {
             className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 px-2"
           >
             {filteredSkills.map((skill: Skill, index: number) => {
-              const proficiency = 88 + ((index * 3) % 10);
               return (
                 <motion.div
                   layout
@@ -230,17 +229,21 @@ const SkillSection = () => {
                     </span>
                   </div>
 
-                  <div className="w-full space-y-1 pt-2 border-t border-cyan-500/20">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-cyan-300">
-                      <span>Proficiency</span>
-                      <span className="font-bold text-white">{proficiency}%</span>
-                    </div>
-                    <div className="w-full h-1.5 rounded-full bg-cyan-500/20 overflow-hidden p-0.5 border border-cyan-500/30">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_8px_rgba(0,255,255,0.6)] transition-all duration-700"
-                        style={{ width: `${proficiency}%` }}
-                      />
-                    </div>
+                  <div className="w-full pt-2 border-t border-cyan-500/20">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wide ${
+                        skill.tier === "core"
+                          ? "bg-cyan-500/15 border border-cyan-400/40 text-cyan-300"
+                          : "bg-white/5 border border-white/15 text-gray-400"
+                      }`}
+                      title={
+                        skill.tier === "core"
+                          ? "Used in production work or to build this site"
+                          : "Known and used, outside day-to-day production work"
+                      }
+                    >
+                      {skill.tier === "core" ? "Core Stack" : "Familiar"}
+                    </span>
                   </div>
                 </motion.div>
               );

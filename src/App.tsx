@@ -52,9 +52,9 @@ function App() {
       <div className="relative z-10">
         <HeroSection opacity={opacity} onNavigate={handleNavigate} />
         <AboutSection />
-        <SkillSection />
-        <ProjectSection />
         <ExperienceSection />
+        <ProjectSection />
+        <SkillSection />
         <EducationSection />
         <CertificateSection />
         <AwardsSection />
