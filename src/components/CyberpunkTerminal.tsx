@@ -9,7 +9,7 @@ const COMMANDS = {
       "> Role: Full Stack Software Developer",
       "> Location: Tiruppur, Tamil Nadu, India",
       "> Education: B.E in Computer Science & Engineering",
-      "> Current Focus: AI-driven web apps, scalable microservices, and reactive UI architectures.",
+      "> Current Focus: Partner and referral management product, Azure infrastructure, and code review.",
     ],
   },
   stack: {
@@ -18,7 +18,7 @@ const COMMANDS = {
       "> Core Languages: TypeScript, JavaScript, Python, HTML5, CSS3",
       "> Frontend Frameworks: React, Next.js, Redux, Tailwind CSS, React Native",
       "> Backend Stack: Node.js, Express, NestJS, FastAPI, PostgreSQL, MongoDB, Redis",
-      "> DevOps & Tools: Docker, Docker Compose, Git, Apache2, Nginx, AWS, GCP",
+      "> DevOps & Tools: Docker, Docker Compose, Git, Apache2, Nginx, Azure, AWS, GCP",
     ],
   },
   experience: {
@@ -27,7 +27,7 @@ const COMMANDS = {
       "> Current Company: Prodoc AI (Oct 2025 - Present)",
       "> Previous Experience: 5C Network (Oct 2023 - Oct 2025)",
       "> Designation: Full Stack Software Developer",
-      "> Key Impact: AI document intelligence, 35% API latency reduction, zero-rollback production record.",
+      "> Key Impact: Google Maps costs cut by nearly 90%, APIs made 35% faster, zero production rollbacks.",
     ],
   },
   contact: {

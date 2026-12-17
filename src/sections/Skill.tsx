@@ -11,7 +11,7 @@ const groups = [
     skills: ["Node.js", "Nest.js", "Python", "REST API", "Express", "FastAPI", "Django", "Flask", "Java"],
   },
   { name: "Data", skills: ["PostgreSQL", "MongoDB", "Redis", "Firebase", "NocoDB"] },
-  { name: "DevOps and tools", skills: ["DevOps", "Docker", "Git"] },
+  { name: "DevOps and tools", skills: ["DevOps", "Azure", "Docker", "Git"] },
 ];
 
 const findSkill = (name: string) => skills.find((skill) => skill.name === name);

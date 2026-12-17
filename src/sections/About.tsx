@@ -42,7 +42,7 @@ const services = [
     description: "Streamlining deployment workflows, containerization, and cloud infrastructure.",
     points: [
       "Containerization with Docker & process management",
-      "Deployments on AWS, GCP, Vercel, and Netlify",
+      "Deployments on Azure, AWS, GCP, Vercel, and Netlify",
       "Automated CI/CD deployment pipelines",
       "Nginx & Apache reverse proxy configuration",
       "SSL certificates, domain setups, and security hardening",
@@ -61,7 +61,8 @@ const AboutSection = () => (
         <p className="text-base text-gray-400">
           At 5C Network that meant building a dashboard in React, hosting it with Docker and
           Apache2, securing it with HTTPS, and tracing the root cause when something broke in
-          production. I do the same kind of work on AI document tools at Prodoc AI.
+          production. Now I do that for a whole product at Prodoc AI,
+          and for the cloud servers every service runs on.
         </p>
       </div>
       <CyberpunkTerminal />

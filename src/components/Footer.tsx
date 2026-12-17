@@ -38,7 +38,7 @@ const Footer = ({ onNavigate }: FooterProps) => {
     if (cmd === "help") {
       response = "Commands: skills, projects, contact, status, clear";
     } else if (cmd === "skills") {
-      response = "Stack: React, Next.js, TypeScript, Node.js, Python, AWS, Docker";
+      response = "Stack: React, Next.js, TypeScript, Node.js, Python, Azure, Docker";
     } else if (cmd === "projects") {
       response = "Concepts: E-Commerce, Real-Time Collaboration, AI Analytics, this site";
       if (onNavigate) onNavigate("projects");

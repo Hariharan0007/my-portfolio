@@ -24,7 +24,7 @@ import {
   SiPostgresql,
 } from "react-icons/si";
 import { TbBrandNextjs, TbApi } from "react-icons/tb";
-import { VscTerminalCmd } from "react-icons/vsc";
+import { VscAzure, VscTerminalCmd } from "react-icons/vsc";
 
 type IconProps = {
   size: number;
@@ -64,6 +64,7 @@ export const skills: Skill[] = [
   { name: "Tailwind CSS", icon: <SiTailwindcss size={32} />, color: "#06B6D4", tier: "core" },
   { name: "Git", icon: <FaGitAlt size={32} />, color: "#F05032", tier: "core" },
   { name: "DevOps", icon: <VscTerminalCmd size={32} />, tier: "core" },
+  { name: "Azure", icon: <VscAzure size={32} />, color: "#0078D4", tier: "core" },
   { name: "Docker", icon: <FaDocker size={32} />, color: "#2496ED", tier: "core" },
   { name: "MongoDB", icon: <SiMongodb size={32} />, color: "#47A248", tier: "core" },
   { name: "Redis", icon: <SiRedis size={32} />, color: "#DC382D", tier: "core" },
