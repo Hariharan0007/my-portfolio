@@ -24,9 +24,9 @@ const COMMANDS = {
   experience: {
     cmd: "hariharan --work",
     output: [
-      "> Current Company: Prodoc AI (Oct 2025 - Present)",
-      "> Previous Experience: 5C Network (Oct 2023 - Oct 2025)",
-      "> Designation: Full Stack Software Developer",
+      "> Experience: 3+ years in production",
+      "> Industry: Healthcare technology",
+      "> Strengths: Product ownership, cloud infrastructure, code review",
       "> Key Impact: Google Maps costs cut by nearly 90%, APIs made 35% faster, zero production rollbacks.",
     ],
   },

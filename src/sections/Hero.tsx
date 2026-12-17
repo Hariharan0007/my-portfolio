@@ -26,9 +26,9 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => (
             Full Stack Developer and DevOps Engineer
           </p>
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-gray-300">
-            I own the partner and referral management product at Prodoc AI and run the Azure
-            infrastructure behind it. Before that I spent two years at 5C Network, building real-time
-            dashboards, APIs and React Native apps.
+            Anyone can ship a feature. Making it feel effortless is the hard part, and that&rsquo;s the
+            part I love. I turn messy, real-world problems into products people enjoy using today and
+            still count on years later.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">

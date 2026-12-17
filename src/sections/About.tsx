@@ -55,14 +55,17 @@ const AboutSection = () => (
     <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
       <div className="space-y-5 text-lg leading-relaxed">
         <p className="text-white">
-          I work across the whole stack: the interface people use, the API behind it, and the
-          servers it runs on.
+          I like owning a product all the way through: the interface people use, the API behind it,
+          and the servers it runs on.
         </p>
         <p className="text-base text-gray-400">
-          At 5C Network that meant building a dashboard in React, hosting it with Docker and
-          Apache2, securing it with HTTPS, and tracing the root cause when something broke in
-          production. Now I do that for a whole product at Prodoc AI,
-          and for the cloud servers every service runs on.
+          My whole career so far has been in healthcare technology, where people rely on the software
+          to get through their working day. It taught me to look at every feature from the
+          user&rsquo;s side first, and to stay with it long after launch.
+        </p>
+        <p className="text-base text-gray-400">
+          When something breaks, I want to find the real cause, not just make the error go away. I
+          also enjoy reviewing code and helping teammates get unstuck.
         </p>
       </div>
       <CyberpunkTerminal />
