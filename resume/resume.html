@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Source for public/resume.pdf. Rebuild:
+     google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/resume.pdf resume/resume.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hariharan P - Full Stack Developer and DevOps Engineer - Resume</title>
+<style>
+  @page { size: A4; margin: 12mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 10.1pt/1.33 Calibri, Carlito, Arial, sans-serif; color: #1b1f24; font-variant-ligatures: none; }
+  a { color: inherit; text-decoration: none; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 7pt; border-bottom: 1.2pt solid #1b1f24; }
+  h1 { font-size: 23pt; line-height: 1.05; }
+  .role { font-size: 12pt; color: #0b5f8a; font-weight: bold; margin-top: 2pt; }
+  .contact { text-align: right; font-size: 9.6pt; line-height: 1.38; }
+  h2 { font-size: 11.6pt; color: #0b5f8a; margin: 9pt 0 3pt; padding-bottom: 1.5pt; border-bottom: .6pt solid #c3cad1; break-after: avoid; }
+  .job { display: flex; justify-content: space-between; margin-top: 4pt; break-after: avoid; }
+  .job b { font-size: 10.8pt; }
+  .job + p { margin-bottom: 2pt; }
+  .dates { white-space: nowrap; }
+  .tech { color: #4a535c; font-size: 9.6pt; margin-top: 2pt; }
+  ul { padding-left: 12pt; }
+  li { margin: 1.6pt 0; break-inside: avoid; }
+  .skills p { margin: 1.4pt 0; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Hariharan P</h1>
+    <p class="role">Full Stack Developer and DevOps Engineer</p>
+  </div>
+  <div class="contact">
+    Tiruppur, India | <a href="tel:+919345544942">+91 93455 44942</a> | <a href="mailto:hariharanp@myyahoo.com">hariharanp@myyahoo.com</a><br>
+    <a href="https://linkedin.com/in/hariharanprogrammer">linkedin.com/in/hariharanprogrammer</a> | <a href="https://github.com/Hariharan0007">github.com/Hariharan0007</a><br>
+    <a href="https://hariharan0007.github.io/my-portfolio/">hariharan0007.github.io/my-portfolio</a>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Full stack developer with <strong>3+ years of experience</strong> building and running production web, mobile and WhatsApp products. I <strong>own a partner and referral management platform end to end</strong> at Prodoc AI, and I am the team's <strong>sole DevOps engineer</strong>, responsible for its Azure infrastructure, deployments and incident response.</p>
+
+<h2>Experience</h2>
+<div class="job"><b>Full Stack Software Developer, Prodoc AI</b><span class="dates">October 2025 - Present</span></div>
+<ul>
+  <li><strong>Own the Partner and Referral Management (PRM) module</strong> from design to production support. Delivered <strong>100% of committed roadmap items</strong> from April to October 2026, shipping <strong>about 185 features</strong>, enhancements and fixes.</li>
+  <li><strong>Cut Google Maps API costs by nearly 90%</strong> by calculating each route distance once and storing it, so page views no longer trigger Maps calls (previously about 140 per tracking page load).</li>
+  <li><strong>Run all deployments and Azure servers</strong>. Set up a self-hosted, identity-based VPN for server access, automated database backups to Azure Blob Storage, and signed URLs for private documents.</li>
+  <li>Diagnosed a full-disk outage that stopped every service and <strong>restored them all within 5 minutes</strong>.</li>
+  <li>Built field team tools for visit planning, approvals, <strong>route tracking with deviation alerts</strong>, and travel reimbursement.</li>
+  <li>Built <strong>WhatsApp workflows</strong> that let field agents create accounts, submit referrals with attachments and receive reports without installing an app.</li>
+  <li>Built <strong>leadership dashboards</strong> with KPI comparisons and drill-downs, and email reports with AI-written summaries.</li>
+  <li>Set up <strong>Datadog and Microsoft Clarity monitoring</strong> by client and user, so one client's issue can be traced in minutes.</li>
+  <li>Sped up high-traffic MongoDB collections with <strong>compound indexes and query tuning</strong>, and cut duplicate API calls with TanStack Query caching.</li>
+  <li><strong>Review the team's pull requests</strong>, set up ESLint and pre-commit checks, and supported <strong>two customer go-lives</strong> from setup to stabilization.</li>
+</ul>
+<p class="tech"><b>Technologies:</b> React, Next.js, TypeScript, Node.js, Express, Python, MongoDB, PostgreSQL, Redis, Docker, Azure, Datadog</p>
+
+<div class="job" style="margin-top:7pt"><b>Full Stack Software Developer, 5C Network, Bengaluru</b><span class="dates">October 2023 - October 2025</span></div>
+<ul>
+  <li>Improved <strong>API response times by 35%</strong> and reduced <strong>error rates by 40%</strong> through refactoring and stronger authentication.</li>
+  <li>Built <strong>real-time web and mobile dashboards</strong> with React and Firestore, improving stakeholder usability by 30%.</li>
+  <li>Hosted dashboards on virtual machines with Docker, Apache2 and HTTPS, with <strong>100% production uptime</strong>.</li>
+  <li>Developed React Native apps with MoEngage push notifications, increasing <strong>user engagement by 25%</strong>.</li>
+  <li>Modernized legacy codebases, reducing <strong>maintenance effort by 20%</strong>, and tuned backend workflows and queries to support <strong>20% more user traffic</strong>.</li>
+  <li>Conducted root cause analysis of production issues and worked with product managers to shorten <strong>release cycles by 15%</strong>.</li>
+</ul>
+<p class="tech"><b>Technologies:</b> React, React Native, Node.js, NestJS, TypeScript, Firestore, PostgreSQL, Docker, Apache2</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Frontend and mobile:</b> React, Next.js, TypeScript, JavaScript, React Native, TanStack Query, Redux, Tailwind CSS</p>
+  <p><b>Backend:</b> Node.js, Express, NestJS, Python (FastAPI, Django, Flask), REST APIs, microservices, Bull queues</p>
+  <p><b>Databases:</b> MongoDB, PostgreSQL, Redis, Firestore</p>
+  <p><b>Cloud and DevOps:</b> Microsoft Azure (VMs, Blob Storage), AWS (EC2, S3), GCP, Docker, GitHub Actions, Nginx, Apache2, PM2, DNS, Datadog</p>
+</div>
+
+<h2>Education</h2>
+<div class="job"><span><b>B.E. in Computer Science and Engineering</b>, Dr. N.G.P. Institute of Technology, Coimbatore</span><span class="dates">2020 - 2024</span></div>
+</body>
+</html>
