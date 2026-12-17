@@ -1,162 +1,112 @@
-import { motion } from "framer-motion";
 import Section from "./Main";
-import {
-  Briefcase,
-  Calendar,
-  Building2,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
 
-const ExperienceSection = () => {
-  const experiences = [
-    {
-      role: "Full Stack Software Developer",
-      company: "Prodoc AI",
-      period: "Oct 2025 - Present",
-      description:
-        "Architecting AI-driven document intelligence solutions and reactive web applications. Spearheading modern full-stack development, API optimizations, and high-concurrency cloud workflows.",
-      achievements: [
-        "Developing AI-powered document processing workflows & interactive real-time interfaces using React, Next.js, and TypeScript.",
-        "Engineering high-performance backend microservices with Node.js, Express, and Python frameworks.",
-        "Designing scalable database schema models & caching strategies with PostgreSQL, Redis, and MongoDB.",
-        "Optimizing frontend rendering pipelines and sub-millisecond API response latency across core modules.",
-        "Collaborating on cloud containerization, automated CI/CD deployments, and production reliability.",
-      ],
-      tech: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Node.js",
-        "Python",
-        "Docker",
-        "MongoDB",
-        "PostgreSQL",
-        "Redis",
-        "AWS",
-        "AZURE",
-      ],
-    },
-    {
-      role: "FullStack Software Developer",
-      company: "5C Network",
-      period: "Oct 2023 - Oct 2025",
-      description:
-        "Built scalable web & mobile platforms, optimized core APIs, and modernized legacy architectures. Achieved 100% production uptime with zero rollback incidents.",
-      achievements: [
-        "Optimized and secured REST APIs with authentication and refactoring, improving system response times by 35% and reducing error rates by 40%.",
-        "Built and deployed real-time dashboards (web + mobile) using React, Firestore, Docker, Apache2, and SSL/HTTPS with 100% production uptime.",
-        "Developed React Native mobile apps with MoEngage push notifications, boosting user engagement by 25%.",
-        "Migrated legacy codebases to modern frameworks, reducing technical debt and maintenance effort by 20%.",
-        "Conducted Root Cause Analysis (RCA) for production incidents and collaborated with product managers to accelerate release cycles by 15%.",
-      ],
-      tech: [
-        "React",
-        "React Native",
-        "Node.js",
-        "NestJS",
-        "TypeScript",
-        "Firestore",
-        "PostgreSQL",
-        "Docker",
-        "Apache2",
-      ],
-    },
-  ];
+const experiences = [
+  {
+    role: "Full Stack Software Developer",
+    company: "Prodoc AI",
+    period: "Oct 2025 - Present",
+    description:
+      "Architecting AI-driven document intelligence solutions and reactive web applications. Spearheading modern full-stack development, API optimizations, and high-concurrency cloud workflows.",
+    achievements: [
+      "Developing AI-powered document processing workflows & interactive real-time interfaces using React, Next.js, and TypeScript.",
+      "Engineering high-performance backend microservices with Node.js, Express, and Python frameworks.",
+      "Designing scalable database schema models & caching strategies with PostgreSQL, Redis, and MongoDB.",
+      "Optimizing frontend rendering pipelines and sub-millisecond API response latency across core modules.",
+      "Collaborating on cloud containerization, automated CI/CD deployments, and production reliability.",
+    ],
+    tech: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Python",
+      "Docker",
+      "MongoDB",
+      "PostgreSQL",
+      "Redis",
+      "AWS",
+      "Azure",
+    ],
+  },
+  {
+    role: "FullStack Software Developer",
+    company: "5C Network",
+    period: "Oct 2023 - Oct 2025",
+    description:
+      "Built scalable web & mobile platforms, optimized core APIs, and modernized legacy architectures. Achieved 100% production uptime with zero rollback incidents.",
+    achievements: [
+      "Optimized and secured REST APIs with authentication and refactoring, improving system response times by 35% and reducing error rates by 40%.",
+      "Built and deployed real-time dashboards (web + mobile) using React, Firestore, Docker, Apache2, and SSL/HTTPS with 100% production uptime.",
+      "Developed React Native mobile apps with MoEngage push notifications, boosting user engagement by 25%.",
+      "Migrated legacy codebases to modern frameworks, reducing technical debt and maintenance effort by 20%.",
+      "Conducted Root Cause Analysis (RCA) for production incidents and collaborated with product managers to accelerate release cycles by 15%.",
+    ],
+    tech: [
+      "React",
+      "React Native",
+      "Node.js",
+      "NestJS",
+      "TypeScript",
+      "Firestore",
+      "PostgreSQL",
+      "Docker",
+      "Apache2",
+    ],
+  },
+];
 
-  return (
-    <Section
-      title="Work Experience"
-      id="experience"
-      subtitle="My professional career journey and contributions in software engineering."
-      decoration="left"
-      disableScene
-      quietHeading
-    >
-      {/* Timeline Track */}
-      <div className="relative border-l-2 border-cyan-500/20 pl-6 sm:pl-10 space-y-10 text-left ml-2 sm:ml-4">
-        {experiences.map((exp, index) => (
-          <motion.div
-            key={exp.role}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.15 }}
-            className="rounded-3xl p-6 sm:p-10 bg-[#0a0f1a] border border-white/10 shadow-xl relative group"
-          >
-            {/* Timeline Node Dot */}
-            <div className="absolute -left-[31px] sm:-left-[47px] top-8 flex items-center justify-center">
-              <span className="relative inline-flex rounded-full h-5 w-5 bg-cyan-400/90 border-2 border-[#070e1a]" />
-            </div>
-
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/10 mb-6 gap-4">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition-transform">
-                  <Briefcase className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-extrabold text-white group-hover:text-cyan-300 transition-colors">
-                    {exp.role}
-                  </h3>
-                  <div className="flex items-center space-x-2 text-cyan-300 text-sm font-medium mt-1">
-                    <Building2 className="w-4 h-4" />
-                    <span>{exp.company}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 text-xs font-mono text-cyan-300 border border-white/10 self-start sm:self-auto">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>{exp.period}</span>
-              </div>
-            </div>
-
-            {/* Description */}
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 font-light">
-              {exp.description}
-            </p>
-
-            {/* Key Achievements */}
-            <div className="mb-8">
-              <h4 className="text-sm font-mono text-cyan-300 uppercase tracking-wider mb-4 flex items-center space-x-2">
-                <Sparkles className="w-4 h-4" />
-                <span>Key Contributions & Achievements</span>
-              </h4>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {exp.achievements.map((achievement, achIndex) => (
-                  <div
-                    key={achIndex}
-                    className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-start space-x-3 text-xs text-gray-300"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
-                    <span className="leading-snug">{achievement}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Technologies */}
-            <div className="pt-4 border-t border-white/10">
-              <span className="text-xs font-mono text-gray-400 uppercase tracking-wider block mb-3">
-                Technologies Used
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {exp.tech.map((tech, techIndex) => (
-                  <span
-                    key={techIndex}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-mono text-cyan-300 bg-white/5 border border-white/10"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-    </Section>
+/** Makes measured results stand out when someone is skimming. */
+const withEmphasis = (text: string) =>
+  text.split(/(\d+%)/).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-white">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
   );
-};
+
+const ExperienceSection = () => (
+  <Section
+    id="experience"
+    title="Work experience"
+    subtitle="Production work at two companies, from real-time dashboards to AI document tools."
+  >
+    <div className="divide-y divide-white/10">
+      {experiences.map((exp) => (
+        <article
+          key={exp.company}
+          className="grid gap-6 py-12 first:pt-0 last:pb-0 lg:grid-cols-[1fr_2.4fr] lg:gap-12"
+        >
+          <header className="self-start lg:sticky lg:top-24">
+            <h3 className="text-2xl font-bold">{exp.company}</h3>
+            <p className="mt-1.5 text-base text-cyan-400">{exp.role}</p>
+            <p className="mt-1.5 text-sm tabular-nums text-gray-400">{exp.period}</p>
+          </header>
+
+          <div>
+            <p className="max-w-[68ch] text-lg leading-relaxed text-gray-200">{exp.description}</p>
+            <ul className="mt-7 max-w-[72ch] space-y-4 leading-relaxed">
+              {exp.achievements.map((achievement) => (
+                <li key={achievement} className="relative pl-6">
+                  <span className="absolute left-0 top-[0.7em] h-px w-3 bg-cyan-400" />
+                  {withEmphasis(achievement)}
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Technologies used">
+              {exp.tech.map((tech) => (
+                <li key={tech} className="tag">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+);
 
 export default ExperienceSection;

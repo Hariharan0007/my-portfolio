@@ -1,17 +1,28 @@
 /** @type {import('tailwindcss').Config} */
+
+// The whole site uses the `cyan` scale as "the accent". Mapping it to CSS
+// variables lets the runtime theme switcher recolour every component.
+const accent = "rgb(var(--accent-rgb) / <alpha-value>)";
+const accentSoft = "rgb(var(--accent-soft-rgb) / <alpha-value>)";
+
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        primary: "#ffffff",
-        secondary: "#1a1a1a",
-        accent: "#6366f1",
-        accent2: "#8b5cf6",
-        accent3: "#ec4899",
+        cyan: {
+          100: accentSoft,
+          200: accentSoft,
+          300: accentSoft,
+          400: accent,
+          500: accent,
+          600: accent,
+        },
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Archivo", "Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
     },
   },
