@@ -19,6 +19,7 @@
   .job b { font-size: 10.8pt; }
   .job + p { margin-bottom: 2pt; }
   .dates { white-space: nowrap; }
+  h3 { font-size: 10.1pt; color: #0b5f8a; margin: 4.5pt 0 .5pt; break-after: avoid; }
   .tech { color: #4a535c; font-size: 9.6pt; margin-top: 2pt; }
   ul { padding-left: 12pt; }
   li { margin: 1.6pt 0; break-inside: avoid; }
@@ -39,41 +40,50 @@
 </header>
 
 <h2>Summary</h2>
-<p>Full stack developer with <strong>3+ years of experience</strong> building and running production web, mobile and WhatsApp products. I <strong>own a partner and referral management platform end to end</strong> at Prodoc AI, and I am the team's <strong>sole DevOps engineer</strong>, responsible for its Azure infrastructure, deployments and incident response.</p>
+<p>Full stack developer with <strong>3+ years of production experience</strong> who takes products from design to launch and keeps them running. I own the partner and referral management product at Prodoc AI, run the Azure infrastructure as the <strong>team's only DevOps engineer</strong>, and review every pull request.</p>
 
 <h2>Experience</h2>
 <div class="job"><b>Full Stack Software Developer, Prodoc AI</b><span class="dates">October 2025 - Present</span></div>
-<ul>
-  <li><strong>Own the Partner and Referral Management (PRM) module</strong> from design to production support. Delivered <strong>100% of committed roadmap items</strong> from April to October 2026, shipping <strong>about 185 features</strong>, enhancements and fixes.</li>
-  <li><strong>Cut Google Maps API costs by nearly 90%</strong> by calculating each route distance once and storing it, so page views no longer trigger Maps calls (previously about 140 per tracking page load).</li>
-  <li><strong>Run all deployments and Azure servers</strong>. Set up a self-hosted, identity-based VPN for server access, automated database backups to Azure Blob Storage, and signed URLs for private documents.</li>
-  <li>Diagnosed a full-disk outage that stopped every service and <strong>restored them all within 5 minutes</strong>.</li>
-  <li>Built field team tools for visit planning, approvals, <strong>route tracking with deviation alerts</strong>, and travel reimbursement.</li>
-  <li>Built <strong>WhatsApp workflows</strong> that let field agents create accounts, submit referrals with attachments and receive reports without installing an app.</li>
-  <li>Built <strong>leadership dashboards</strong> with KPI comparisons and drill-downs, and email reports with AI-written summaries.</li>
-  <li>Set up <strong>Datadog and Microsoft Clarity monitoring</strong> by client and user, so one client's issue can be traced in minutes.</li>
-  <li>Sped up high-traffic MongoDB collections with <strong>compound indexes and query tuning</strong>, and cut duplicate API calls with TanStack Query caching.</li>
-  <li><strong>Review the team's pull requests</strong>, set up ESLint and pre-commit checks, and supported <strong>two customer go-lives</strong> from setup to stabilization.</li>
-</ul>
-<p class="tech"><b>Technologies:</b> React, Next.js, TypeScript, Node.js, Express, Python, MongoDB, PostgreSQL, Redis, Docker, Azure, Datadog</p>
 
-<div class="job" style="margin-top:7pt"><b>Full Stack Software Developer, 5C Network, Bengaluru</b><span class="dates">October 2023 - October 2025</span></div>
+<h3>Product ownership</h3>
 <ul>
-  <li>Improved <strong>API response times by 35%</strong> and reduced <strong>error rates by 40%</strong> through refactoring and stronger authentication.</li>
-  <li>Built <strong>real-time web and mobile dashboards</strong> with React and Firestore, improving stakeholder usability by 30%.</li>
-  <li>Hosted dashboards on virtual machines with Docker, Apache2 and HTTPS, with <strong>100% production uptime</strong>.</li>
-  <li>Developed React Native apps with MoEngage push notifications, increasing <strong>user engagement by 25%</strong>.</li>
-  <li>Modernized legacy codebases, reducing <strong>maintenance effort by 20%</strong>, and tuned backend workflows and queries to support <strong>20% more user traffic</strong>.</li>
-  <li>Conducted root cause analysis of production issues and worked with product managers to shorten <strong>release cycles by 15%</strong>.</li>
+  <li>Own the Partner and Referral Management product end to end: design, development, releases and support. Delivered <strong>100% of committed roadmap items</strong> and about <strong>185 features, enhancements and fixes</strong> in seven months.</li>
+  <li>Moved partner, account and referral work into <strong>WhatsApp</strong>, so field agents can do their job with no app to install.</li>
+  <li>Let the Implementation team <strong>onboard clients without engineering changes</strong> by building bulk uploads with failure reports, configurable forms and per-client controls.</li>
+  <li>Built field visit planning, route deviation alerts, and leadership reports with AI-written summaries.</li>
+</ul>
+
+<h3>Cost, reliability and infrastructure</h3>
+<ul>
+  <li><strong>Cut Google Maps API costs by nearly 90%</strong> by redesigning how route distances are calculated and stored. A tracking page went from about 140 Maps calls per load to zero.</li>
+  <li>Run deployments for every service and act as first responder for incidents. Diagnosed a full-disk outage and <strong>restored all services within 5 minutes</strong>.</li>
+  <li>Secured the platform with an identity-based VPN, automated Azure backups and signed URLs for private files.</li>
+  <li>Set up Datadog and Microsoft Clarity so support can <strong>trace one client's issue in minutes</strong>, and tuned MongoDB indexes and queries on the busiest collections.</li>
+</ul>
+
+<h3>Technical leadership</h3>
+<ul>
+  <li><strong>Review all pull requests</strong>, guide the team on coding standards and debugging, and introduced automated code checks.</li>
+  <li>Supported <strong>two customer go-lives</strong> from setup to stabilization, and trained the Operations team on each new feature.</li>
+  <li>Initiated a demo mode that lets Sales show a realistic product without touching real customers.</li>
+</ul>
+<p class="tech"><b>Technologies:</b> React, Next.js, TypeScript, TanStack Query, Node.js, Express, Python, MongoDB, PostgreSQL, Redis, Docker, Azure</p>
+
+<div class="job" style="margin-top:8pt"><b>Full Stack Software Developer, 5C Network, Bengaluru</b><span class="dates">October 2023 - October 2025</span></div>
+<ul>
+  <li>Made APIs <strong>35% faster with 40% fewer errors</strong> by refactoring them and strengthening authentication.</li>
+  <li>Built real-time web and mobile dashboards with React and Firestore, then hosted them with Docker, Apache2 and HTTPS at <strong>100% production uptime</strong>.</li>
+  <li>Developed React Native apps with push notifications that <strong>raised user engagement by 25%</strong>.</li>
+  <li>Tuned backend workflows and queries to <strong>support 20% more user traffic</strong> without slowing down, and modernized legacy code to cut maintenance effort by 20%.</li>
+  <li>Resolved recurring production issues at the root cause, helped shorten releases by 15%, and mentored peers.</li>
 </ul>
 <p class="tech"><b>Technologies:</b> React, React Native, Node.js, NestJS, TypeScript, Firestore, PostgreSQL, Docker, Apache2</p>
 
 <h2>Skills</h2>
 <div class="skills">
   <p><b>Frontend and mobile:</b> React, Next.js, TypeScript, JavaScript, React Native, TanStack Query, Redux, Tailwind CSS</p>
-  <p><b>Backend:</b> Node.js, Express, NestJS, Python (FastAPI, Django, Flask), REST APIs, microservices, Bull queues</p>
-  <p><b>Databases:</b> MongoDB, PostgreSQL, Redis, Firestore</p>
-  <p><b>Cloud and DevOps:</b> Microsoft Azure (VMs, Blob Storage), AWS (EC2, S3), GCP, Docker, GitHub Actions, Nginx, Apache2, PM2, DNS, Datadog</p>
+  <p><b>Backend and data:</b> Node.js, Express, NestJS, Python (FastAPI, Django, Flask), MongoDB, PostgreSQL, Redis, Firestore, Bull</p>
+  <p><b>Cloud and DevOps:</b> Azure (VMs, Blob Storage), AWS (EC2, S3), GCP, Docker, GitHub Actions, Nginx, Apache2, Datadog</p>
 </div>
 
 <h2>Education</h2>
